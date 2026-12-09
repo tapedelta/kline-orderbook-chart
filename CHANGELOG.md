@@ -5,6 +5,17 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.5.8 — 2026-12-10
+
+No API changes. Upgrade from any earlier version.
+
+- Smaller bundle and worker files.
+- License handling hardened.
+- Performance docs: a `Float64Array` passed to `setKlines` skips the conversion of a plain array on
+  each load.
+
+---
+
 ## 2.5.7 — 2026-12-10
 
 65 ready-made order-flow looks, two new profile indicators, and a TPO chart that draws on its own.
