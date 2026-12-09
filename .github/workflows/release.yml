@@ -1,0 +1,29 @@
+name: GitHub Release
+
+# A tag vX.Y.Z (pushed by the npm release) becomes a GitHub Release with that version's CHANGELOG entry.
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Release notes from CHANGELOG.md
+        run: |
+          v="${GITHUB_REF_NAME#v}"
+          awk -v v="$v" 'index($0, "## " v " ") == 1 { f = 1; next } f && /^## / { exit } f && !/^---$/' CHANGELOG.md > notes.md
+          test -s notes.md || { echo "No CHANGELOG entry for $v"; exit 1; }
+          printf '\nInstall: `npm install kline-orderbook-chart@%s`\n\nDocumentation: https://tapedelta.com/docs/charting-library/getting-started\n' "$v" >> notes.md
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          name: ${{ github.ref_name }}
+          body_path: notes.md
+          make_latest: true

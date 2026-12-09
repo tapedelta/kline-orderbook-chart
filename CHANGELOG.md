@@ -1,0 +1,843 @@
+# Changelog
+
+All notable changes to `kline-orderbook-chart` are documented here.
+This project follows [Semantic Versioning](https://semver.org/).
+
+---
+
+## 2.5.7 — 2026-12-10
+
+65 ready-made order-flow looks, two new profile indicators, and a TPO chart that draws on its own.
+Professional and Enterprise, no key change needed.
+
+### Highlights
+
+- **28 footprint styles.** One call switches the whole look: Bid × Ask, Delta, Imbalance, Heatmap,
+  Delta Heatmap, Clusters, Ladder, Absorption, Profile Outline, Bid × Ask + Delta with value area,
+  hollow and mono variants, ES Scalp, and more. `listFootprintStyles()` · `setFootprintStyle(id)`.
+- **26 TPO chart styles.** Letters, blocks, heatmap, split volume, delta, naked levels, RTH / ETH
+  split, weekly composite, period spectrum and outline layouts. `listTpoChartStyles()` ·
+  `setTpoChartStyle(id)`.
+- **11 TPO profile styles** for the overlay on candles: Classic Letters, Clean Blocks, Auction
+  Levels, Volume + Delta, Weekly Composite, New York session and more. `listTpoProfileStyles()` ·
+  `setTpoProfileStyle(id)`.
+- **Volume Profile** and **Delta Profile** indicators. Add as many copies as you need with
+  `addBuiltinIndicator('volume_profile' | 'delta_profile')`. Session, composite, visible-range and
+  custom-range profiles; POC, value area, VWAP bands, high and low volume nodes, delta per row, size
+  filters, heatmap colouring, a hover readout with a mini profile. Every option (84 and 44) is in the
+  schema from `listBuiltinIndicatorTypes()`, with three templates each.
+
+Styles change the look only. Your tick size, row size, sessions, colours and text size stay.
+
+### Your data, our engine
+
+- Volume Profile and Delta Profile read the trades you already send (`pushTrades`), per-price
+  history (`setOrderflowBar`) or footprint cells. With candles only they estimate each row and tag
+  it. The chart fetches nothing.
+- The TPO chart (`setChartType('tpo')`) now builds its profiles from your candles and follows
+  `setKlines`, `appendKline` and `prependKlines` by itself. Before, it needed an undocumented call
+  and stayed empty without it.
+- Charts with gaps between bars (a daily session break, weekends, a market holiday) now draw every
+  bar in view. Before, the bars after each gap were looked up as if the bars were evenly spaced, so
+  the bars on the left of a zoomed-in footprint, and some candles and indicator values at the left
+  edge, were missing on futures data.
+- `setSessions` now drives the session options of Volume Profile and Delta Profile (`rth`, `split`,
+  session filters) even when the Session Volume Profile is off.
+
+### Plans
+
+- Volume Profile, Delta Profile and the Session Volume Profile need Professional or Enterprise.
+  Before this version Volume Profile and Delta Profile could be added on any plan through
+  `addBuiltinIndicator`.
+
+### Docs
+
+- New page: [TPO Chart and TPO Profile](https://tapedelta.io/docs/charting-library/tpo-chart).
+- Footprint Chart: style list. Order Flow Studies: Volume Profile and Delta Profile.
+
+---
+
+## 2.5.6 — 2026-12-09
+
+No API or engine changes.
+
+### License
+
+- LICENSE revision 2 of 9 December 2026: the licensor is the individual trading as Tape Delta; the
+  library website is https://tapedelta.io.
+
+---
+
+## 2.5.5 — 2026-12-09
+
+No API or engine changes.
+
+### License
+
+- LICENSE version of 9 December 2026: each license covers one application; each further
+  application needs its own license. Per license: one developer and one domain on Standard, five
+  developers and three domains on Professional, ten developers and five domains on Enterprise (a
+  wildcard counts as one domain). No limit on end users or traffic. Brokers, exchanges and trading
+  venues, prop firms and other regulated financial firms license the library under an Enterprise
+  agreement.
+
+---
+
+## 2.5.4 — 2026-12-08
+
+No API or engine changes.
+
+### License
+
+- LICENSE revision 2 of 8 December 2026: a renewal is a new purchase at the list price at that
+  time, with the plan's features at that time. A change of prices or plans does not affect a key
+  already issued, which keeps its features until it expires.
+
+---
+
+## 2.5.3 — 2026-12-08
+
+No API or engine changes.
+
+### Changed
+
+- README: the performance table is measured on the published build in a real browser with the
+  GPU on, and includes the download size. The same numbers are on the website.
+- README: the quick start appends a new bar with `appendKline` when a live message opens one and
+  updates the forming bar with `updateLastKline`.
+- README: the feature list names every chart type and the 27 classic indicators (SMA, EMA,
+  Bollinger Bands, MACD, Stochastic, …), which are included in every plan.
+- `package.json`: the description lists only what the package contains; the homepage is the
+  documentation.
+
+---
+
+## 2.5.2 — 2026-12-08
+
+### Added
+
+- Drawing identity: every drawing has a stable `uid` string, on `getDrawing`, `listDrawings` and
+  every drawing event. It survives `exportDrawingsJson` / `importDrawingsJson`, `saveChartState` /
+  `loadChartState` (merge too), undo / redo and `createChartSync`; a clone gets a new one.
+- `createDrawing(type, points, props, pane, { uid, meta })` sets your own unique uid and a JSON
+  metadata object (4 KB max). New `getDrawingByUid(uid)`, `setDrawingMeta(id, meta | null)` and a
+  `'meta'` drawing event.
+- `drawingValueAt(id, time)`: the price of a trend line, ray, extended line, horizontal line or
+  ray, channel edge, regression line or pitchfork line at a time, extended parts and times past
+  the last bar included. It matches the line as drawn on log and percent scales; channels return
+  every edge, highest first, in `values`.
+- Price alert lines accept `label`, `color`, `lineStyle` (`'solid' | 'dashed' | 'dotted'`) and
+  `lineWidth` (1–4). New `onPriceAlertClick(cb)` and `onPriceAlertContextMenu(cb)` give
+  `(handle, e)` with the pointer position, price, time and the line's price; a right-click on a
+  line suppresses the browser menu. `isPriceAlertDragging()` is now in the typings.
+- `addChartListener` events carry what is under the pointer: `alertHandle`, `mark` (bar or
+  timescale mark) and `tradingLine` (order, position or execution line and the part hit), each
+  `null` when nothing is there.
+- Keyboard: new `keyboard` option (`false`, or `{ enabled, keys, scope, onKeyDown }`) and
+  `setKeyboardEnabled` / `setKeyboardOptions` / `getKeyboardOptions` to turn off, limit or veto the
+  chart's shortcuts.
+- Touch: a long press raises `contextmenu` on the chart and on the drawing under the finger, with
+  `pointerType: 'touch'`; `longPressContextMenu: false` / `setLongPressContextMenu(false)` turns
+  it off.
+- `setCrosshairVisible(on)` / `isCrosshairVisible()` hide the crosshair lines, axis tags and
+  quick-trade button; tooltips and crosshair events keep working. Saved in the chart state.
+- `drawingDefaultsStorage: 'local' | 'none'`, `getAllDefaultDrawingProps()` and
+  `setAllDefaultDrawingProps(map)` to keep drawing defaults on your own server.
+- `footprintPrependEmpty(count)` is public: call it after `prependKlines` when you write footprint
+  rows yourself with `footprintSetBar`.
+- `createBookFeed`: new `checksum` option and `meta.checksum` (a mismatch reaches `onGap` with
+  `reason: 'checksum'`), `tickSize` to key levels on whole ticks, `maxPending`, `seq` / `pending`,
+  and function targets for running the feed in a worker.
+- Orderbook: `resetBookDelta()` restarts the book-delta window and baseline.
+
+### Changed
+
+- `createBookFeed` accepts Binance spot and futures depth out of the box (updates before the
+  snapshot are held and replayed, and the first update may overlap it), OKX sequence resets and
+  no-change messages, and Bybit `u = 1` snapshots, without reporting a gap. Pushes are about 20 %
+  cheaper.
+- `importDrawingsJson` keeps the numeric id of a drawing whose uid is already on the chart, so a
+  reload reports edits instead of remove + create.
+- `createChartSync` keeps a stable drawing id on every chart and fires precise drawing events
+  there instead of remove + create for every drawing. It now also shares edits that change only a
+  drawing's props (Fibonacci levels, extend, fill, labels).
+
+### Fixed
+
+- Typings: the session-profile spec is `SessionProfileSpec`, so `regular` is no longer required in
+  `SessionVolumeProfileOptions.session` and `CvdProfileOptions.session`.
+- Arrow keys no longer move the chart while a `<select>` has focus.
+- `saveChartState()` no longer stores bar and timescale marks, as documented: they are your data;
+  set them again after a load. Their display options are still saved.
+
+### License
+
+- LICENSE version of 8 December 2026: no limit on developers, end users or traffic; Enterprise
+  keys for any number of domains, wildcards included; a perpetual key for the last version if the
+  library is discontinued; the LICENSE takes precedence over the website terms.
+
+---
+
+## 2.5.1 — 2026-12-07
+
+### Added
+
+- `emoji` drawing tool: any Unicode character, emoji included, centred on a time and price, with
+  `text`, `size` and `lineColor` props. Listed by `listDrawingTools()` in the annotation group.
+- `createImageDrawing(source, { time, price, time2?, price2?, width?, height? })`: an image from a
+  URL, a `Blob` or an image element, anchored to time and price. `getImageDrawingSource(id)` returns
+  its URL.
+- `saveChartState()` stores the URL of each image drawing under `images`; `loadChartState()` loads
+  the images again before restoring the drawings.
+
+---
+
+## 2.5.0 — 2026-12-07
+
+### Added
+
+- Chart types Line, Area, Baseline and Heikin Ashi. `setChartType` takes a name as well as a
+  number (`'line'`, `'area'`, `'baseline'`, `'heikinAshi'`, `'candles'`, `'hollow'`, `'bars'`,
+  `'footprint'`, `'renko'`, `'tpo'`); `getChartTypeName()` reads it back. `setCandleStyle` accepts
+  the same kinds.
+- Heikin Ashi changes only the bars: the price-axis tag, crosshair label, tooltip, data window,
+  `getLastClose()` and indicators keep the real prices.
+- `setSeriesStyle` / `getSeriesStyle`: line color and width, area fill colors, baseline price and
+  up / down colors, Heikin Ashi body / border / wick colors. CSS colors; `null` returns to the
+  theme default.
+- `onYAutoScaleChange(cb)`: called when price auto-scale turns off (axis drag) or on.
+- Double-click or double-tap on the price axis turns auto-scale back on.
+- `setLastPriceMode('off' | 'label' | 'line' | 'both')` / `getLastPriceMode()`,
+  `setLastPriceStyle({ lineStyle, lineWidth, color })` / `getLastPriceStyle()`.
+- `setBarCloseCountdown({ enabled: true })` counts down by itself from the bar time and interval
+  when you do not pass `text`.
+- Chart types Columns, High-low, Step line and Line with markers.
+- Chart types built from the time bars: Renko bars (`'renkoBars'`), Range, Line break, Kagi and Point & figure.
+  `setChartTypeSettings` / `getChartTypeSettings` set the box, range, lines and reversal sizes in
+  price or ticks (automatic from the ATR by default), Renko wicks and the close or high / low source.
+  Live updates extend the last brick; the time axis and tooltip show each brick's source time;
+  indicators compute on the bricks. `getSourceBarCount()` returns the time bars loaded.
+- Baseline base line (`baselineLineVisible`, `baselineLineStyle`, `baselineLineWidth`,
+  `baselineLineColor`) with a tag on the price axis the user can drag; `onBaselinePriceChange(cb)`,
+  `getBaselinePrice()`.
+- Price auto-scale fits what the chart type draws (Heikin Ashi bars, closes for line types) and
+  rescales when the type changes.
+
+- Drawing tools: 88 tools in one catalogue. New: ray, extended line, info line, trend angle,
+  horizontal ray, cross line, regression trend, flat top/bottom, disjoint channel, pitchfork
+  (standard, Schiff, modified Schiff, inside), pitchfan, fib channel, fib time zone, trend-based fib
+  time, fib wedge, Gann box, Gann square (fixed and free), Gann fan, fib speed fan, fib speed arcs,
+  fib circles, fib spiral, highlighter, rectangle, ellipse, curve, double curve, polyline, triangle,
+  rotated rectangle, arc, note, anchored note, signpost, callout, comment, price note, arrow marks
+  left/right, flag, icon (40 symbols), Elliott triangle, cyclic lines, time cycles, sine line,
+  forecast, date and price range, bars pattern, ghost feed, sector.
+- Drawing API for every tool, new and existing: `listDrawingTools()`, `getDrawingPropsSchema(type)`,
+  `createDrawing(type, points, props?)`, `getDrawing(id)`, `listDrawings()`, `setDrawingProps(id,
+  patch)`, `setDrawingPoints` / `getDrawingPoints`, `removeAllDrawings`, `cloneDrawing`, z-order,
+  `lockAllDrawings`, `hideAllDrawings`, `selectDrawing` / `deselectDrawing`,
+  `setStayInDrawingMode`, `setDrawingMagnet('off' | 'weak' | 'strong')`,
+  `setDefaultDrawingProps(type, props)` / `getDefaultDrawingProps(type)`, and
+  `addDrawingListener(event, cb)` for create / remove / move / points / props / lock / hide / order /
+  select / deselect / click / dblclick / contextmenu (undo and redo included).
+- Drawing tool icons: `getDrawingToolIcon(id, { size })`, `listDrawingToolIcons()` (147 SVG icons).
+- Shift constrains placement and handle drags per tool (square, circle, 45°).
+- Touch placement on web: arming shows the aim cursor, a drag moves it, a tap places the point.
+  A tap selects a drawing; only a selected drawing's body or handles move.
+- `addChartListener('click' | 'dblclick' | 'contextmenu' | 'crosshair', cb)` with time, price,
+  pane, bar and the drawing under the pointer.
+- Object tree: `getObjectTree()`, `setObjectVisible`, `setObjectLocked`, `removeObject`,
+  `selectObject`, `moveObjectZ`, `addObjectTreeListener`.
+- Snapshots: `takeSnapshot(options)` (header, watermark, background, legend, drawings,
+  indicators, trading lines, crosshair), `snapshotToBlob`, `downloadSnapshot`, `copySnapshot`,
+  `openSnapshot`, `uploadSnapshot`, on the chart and on Orderbook, DOM Ladder and Tick Stream;
+  `composeSnapshots`. Trading lines are left out unless `tradingLines: true`.
+- Datafeed: `createDatafeedController(chart, datafeed, options)` with `resolveSymbol` /
+  `getBars` / `subscribeBars`, history loaded on scroll-left, symbol info (precision, time zone,
+  session), realtime updates and resync after a hidden tab.
+- Save and load: `saveChartState()` / `loadChartState(state)`, `onChartStateChange(cb)`, indicator,
+  drawing and chart templates, `createLocalStorageStore(prefix)`.
+- Trading lines on the main chart: `createOrderLine`, `createPositionLine`, `createExecution`,
+  `setOrderLines`, with drag to modify, cancel, close / reverse / TP-SL and live P&L.
+- Classic indicators (27): SMA, EMA, WMA, HMA, VWMA, MA Ribbon, MA Cross, Bollinger Bands, %B,
+  Bandwidth, Keltner, Donchian, Ichimoku, Parabolic SAR, Supertrend, VWAP (session to anchored, with
+  bands), MACD, Stochastic, Stoch RSI, CCI, Williams %R, MFI, Momentum, ROC, ATR, ADX/DMI, OBV.
+  `addBuiltinIndicator(type, params)`, `setBuiltinIndicatorParams`, `getBuiltinIndicatorValues`,
+  `listBuiltinIndicatorTypes`, templates.
+- Price and time scales: `setPriceFormatter`, `setVolumeFormatter`, `setTimeFormatter`,
+  `setPriceFormat`, `setPriceScaleMargins`, `setPriceRange`, `setVisibleRange(from, to, { priceLow,
+  priceHigh })`, `setPriceScaleInverted`, `setPriceScaleSide`, indexed scale, `setRightOffset`,
+  `setBarSpacing`, `setMinBarSpacing`, `setTimeScrollLocked`, `setFixedEdges`,
+  `setSeriesPriceScale`.
+- Sessions: `setSessions`, `setSessionIntervals`, `setTimezone` (time labels use each bar's own
+  offset across daylight-saving changes), session breaks, out-of-session shading and hiding.
+- On-chart watermark: `setWatermark({ text, image, position, ... })`.
+- Order flow: Session Volume Profile, CVD Profile, statistics table on candle charts, bar replay
+  (`startReplay`, `replayStep`, `replayPlay`, `replayStop`), `pushTrades`.
+- Orderbook and DOM: book delta mode, imbalance with a book read, quantity units
+  (`setQtyUnits`), Time & Sales print merging and large-print filter.
+- `createBookFeed()`: one order book from a snapshot plus level updates, with gap detection, feeding
+  Orderbook, DOM Ladder and Tick Stream.
+- Marks: bar marks and time-scale marks with click events and hover cards. Data window:
+  `getDataWindow`, `onDataWindowChange`. Legend: `setLegendOptions`, `getLegendData`.
+  Multi-chart sync: `createChartSync({ crosshair, timeRange, symbol, interval })`.
+
+### Changed
+
+- Price-axis labels under a tag (last price, crosshair, alerts, sub-pane tags) are hidden instead
+  of drawn underneath it.
+- New horizontal lines span the whole pane. Saved horizontal lines still load as before.
+- Chart-pattern labels sit outside each vertex, with ratio labels at the leg midpoints.
+- The vertical grid follows the time-axis labels in every time zone.
+
+### Fixed
+
+- Undo after a cancelled placement no longer stops on an empty step.
+- Drawing props and points read back exactly (no float rounding).
+- The date label at midnight on the time axis is shown again.
+
+
+---
+
+## 2.4.1 — Grace period per key
+
+- A paid key can carry its own grace period. Annual keys get 30 days after expiry; monthly keys keep
+  7 days. Keys issued before this release keep 7 days; ask support for a reissued annual key.
+- LICENSE §6 states the grace periods and applies the renewal price within the grace period.
+- Docs: the panel worker needs `chart_engine.js` and `chart_engine_bg.wasm` next to `panelWorker.js`
+  (copying the worker alone made it fall back to the main thread).
+
+---
+
+## 2.4.0 — Options GEX engines, DOM click trading
+
+### Added
+
+- Three options engines (Enterprise), each on its own canvas: `createOptionsGexHeatmapView`
+  (strike × time), `createGammaCurveView` (net gamma re-priced across spot) and
+  `createOptionsSurfaceView` (strike × expiry: IV, skew, delta, OI, GEX, vanna, charm, premium).
+- Options GEX on the chart (Enterprise): levels and a per-strike profile (`enableOptionsGex`,
+  `setOptionsGexProfile`, `setOptionsGexAggregates`, `setOptionsGexLevels` and related) and a GEX
+  heatmap behind the candles (`enableOptionsGexHeatmap`, `pushOptionsGexHeatmapColumn`).
+- DOM Ladder click trading: `setTradeArmed`, `onTrade` (`place`, `move`, `cancel` intents),
+  `setWorkingOrders`, `setTradePosition`, `setTradeTick`. The ladder reports intents; your code
+  sends the orders.
+- DOM Ladder columns and pointer: `setColumns`, `setColumnPreset`, `getColumns`,
+  `setVolProfileMode`, `setShowFlash`, `setTape`, `scrollBy`, `resetBook`, `priceAt`, `onHover`,
+  `onClick`.
+- Orderbook · Depth Profile: `onHoverPrice`, `onClickPrice`, `onRangeUpdate` / `clearRange` (price
+  range readout with resting size inside it), a delta column (`setDeltaFlat`, `setShowDelta`),
+  `setShowHeatmap`, `setBarIntensity`, `setTextSize`, `setThemePalette` and `captureFrame`.
+- LICENSE: payment terms (one-time payment per period, no automatic renewal, reminders, renewal
+  price).
+- Custom indicators: drawing in the indicator's own pane (`auxPaneSeriesLine`, `auxPaneBand`,
+  `auxPaneHline`, `auxPaneBox`, `auxPaneLine`, `auxPaneLabel`, `auxPaneLabelXY`, `setAuxPaneYRange`,
+  `setAuxPaneName`, with `this.paneId` in `render`), `seriesDashedLine`, `seriesCandles`, `markerUp`,
+  `markerDown`, `shape`, `polylineWorld`, `visibleBars`, typed `box` / `label` options, the
+  `calcOnEveryTick` option and `setIndicatorCalcOnEveryTick`.
+
+### Fixed
+
+- Custom indicator colors in the short `#rgb` / `#rgba` form were read wrongly (`#888` drew red).
+- Types: a custom indicator's `compute` receives plain number arrays, not `Float64Array`s.
+
+### Changed
+
+- The options GEX overlay needs an Enterprise key. It was reachable but undocumented before.
+
+---
+
+## 2.3.1 — README: desktop and mobile apps
+
+- README states how the package runs in apps: Electron or Tauri on the desktop, a web view
+  (Capacitor, Cordova, React Native WebView) on mobile. There is no native iOS, Android or desktop
+  SDK; the earlier "Native desktop" section is removed. No code changes.
+
+---
+
+## 2.3.0 — Price scales, locale, Volume Heatmap, multi-chart API
+
+### Added
+
+- Logarithmic and percent price scales: `setPriceScale('linear' | 'log' | 'percent')`,
+  `getPriceScale()`. Candles, the orderbook heatmap, footprint cells and drawings follow the scale.
+- Label locale: `setLocale({ months, weekdays, decimalSeparator, groupSeparator })` for the time
+  axis, the crosshair labels, the price axis and the last-price tag.
+- Visible range: `getVisibleRange()`, `setVisibleRange(from, to)`, `onVisibleRangeChange(cb)`.
+- Volume Heatmap indicator (Professional): `enableVolumeHeatmap()`, `setVolumeHeatmapData()` and
+  its settings.
+- Footprint statistics table: `footprintSetClusterEnabled`, `footprintSetClusterRows`,
+  `footprintSetClusterHeight` / `footprintGetClusterHeight`, `footprintSetStatsNegColor`.
+- `fontUrl` option for the panel engines in worker mode, to load IBM Plex Mono from your own host
+  (or `''` for no font). With it the library makes no request outside your domain.
+
+### Now documented
+
+These existed and are now part of the declared API: crosshair sync (`setCrosshairSyncHandler`,
+`setCrosshairAtWorldX`, `hideCrosshairExternal`, `addCrosshairListener`), panes (`getPaneOrder`,
+`setPaneOrder`, `togglePaneMaximized`, `maximizedPane`, `getPaneHeights`, `applyPaneHeights`,
+`paneRects`, `onPaneLayoutChange`), compare series (`setCompareSeries` and related), the
+liquidation heatmap's core methods, `setHeatmapWalls` and `setHeatmapPrefetchRange`.
+
+### Changed
+
+- The package exports only the declared API. Undeclared app modules (market-by-order engine, live
+  ingest stream, tick history codec, script runtime) are no longer shipped; nothing declared is
+  removed.
+- Footprint statistics cells stop at the price axis instead of running under the row labels.
+
+---
+
+## 2.2.3 — README image
+
+- README image replaced with a screenshot of the Tape Delta terminal. No code changes.
+
+---
+
+## 2.2.2 — Orderbook and DOM Ladder input fixes
+
+### Fixed
+
+- DOM Ladder `pushBook` drew an empty ladder for flat `[price, qty, …]` books in worker mode (the
+  default), and for flat `number[]` books on the main thread. Flat arrays, `Float64Array` and
+  `[price, qty]` pairs now all work in both modes.
+- Orderbook `setSignalWalls` and `setSignalGaps` ignored the `[[price, qty], …]` pairs declared in
+  `index.d.ts`. Pairs and flat arrays are both accepted.
+
+### Changed
+
+- README screenshots are now rendered by the library from live market data.
+
+---
+
+## 2.2.1 — README screenshots
+
+- README screenshots replaced with current tick heatmap captures. No code changes.
+
+---
+
+## 2.2.0 — Complete types, license handling, setup fixes
+
+### Added
+
+- RSI computes from the candles again: Wilder's RSI with an EMA 9 and a WMA 45
+  overlay, overbought / oversold zones at 80–90 and 10–20. `enableRsi()` no
+  longer needs a supplied state. Settings: `setRsiPeriod`, `setRsiShowWma`,
+  `setRsiShowEma`, `setRsiLineColor`, `setRsiLineWidth`.
+- Custom indicators (`addIndicator`) are included in the Professional plan.
+- Desktop and mobile license keys (`platform: 'desktop'` / `'mobile'`).
+  `chart.license` reports `platform`, `grace`, `graceEndsAt`, `warning`.
+
+### Removed from the supported API
+
+- Pullback Signals (`enableMrdPullback`, `setMrdPullbackStateJson` and related
+  methods) and the RSI state methods (`setRsiStateJson`, `applyRsiTickJson`,
+  `clearRsiState`, `isRsiStateDriven`). They are not declared in `index.d.ts`
+  and may change or disappear in any release.
+
+### Changed
+
+- `createChartBridge` no longer rejects because of the license. An invalid
+  key shows a notice on the canvas and logs one warning; read
+  `chart.license` for the state. Code that caught the rejection to detect an
+  expired trial should check `chart.license.expired` instead.
+- An expired paid key keeps every plan feature for 7 days, with a "Renew
+  license" badge, then runs the free tier with a "License expired" badge. In
+  2.1.0 an expired key replaced the chart with a notice. A trial still ends
+  on its expiry date.
+- Keys issued from 2026-12-05 are bound to a platform: a web key does not
+  run inside a desktop or mobile app (Electron, Tauri, Capacitor, Cordova,
+  React Native, `file://`), and a desktop or mobile key does not run on a
+  website. Both show "License invalid" with the reason in the console. Keys
+  issued earlier keep working as in 2.1 until they expire; renewals are issued
+  per platform at no extra cost.
+- A `licenseKey` that is not a signed key (for example `'trial'` or a
+  placeholder) now runs the free tier with a console notice. In 2.1.0 it
+  blocked the chart with "License invalid". Trial keys are signed keys issued
+  by Tape Delta.
+- The local trial timer is removed, so the library no longer writes cookies,
+  `localStorage` or IndexedDB entries.
+
+### Fixed
+
+- Candles loaded with `setKlines` before `setCandleInterval` were laid out
+  on a default interval and could fall outside the view. The interval is now
+  taken from the timestamps until `setCandleInterval` is called.
+- `addMarker` returns the marker id that `removeMarker` and `selectMarker`
+  take. It returned `undefined`.
+- `setCrosshairStyle` accepts `'dashed'`, `'solid'` and `'dotted'` as well as
+  `0`, `1`, `2`.
+- Color setters accept three-digit hex (`#fff`).
+- License expiry is read from `exp` as well as `e`, matching the engine.
+- The package contains every worker file the bundle loads.
+- When a bundler serves HTML instead of the engine file, the error names the
+  fix (Vite `optimizeDeps.exclude`). The non-streaming fallback requested the
+  engine file from a wrong path.
+
+### Types and documentation
+
+- `index.d.ts` declares the complete supported API and is checked against the
+  bundle on every release. Corrected declarations from 2.1.0:
+  - `setKlines(timestamps, open, high, low, close, volume)` takes six arrays.
+  - `setHeatmap(matrix, rows, cols, xStart, xStep, yStart, yStep)`; the
+    matrix is row-major with row 0 at the lowest price.
+  - `enableVolume()` and `enableRsi()` take no arguments; each indicator has
+    `disableX()` and `isXEnabled()`.
+  - `enableHeatmap` was declared but never existed; it is removed.
+  - Custom indicator ids are numbers.
+  TypeScript code written against the incorrect 2.1.0 declarations may need
+  these corrections; runtime behavior of those methods is unchanged.
+- Methods not declared in `index.d.ts` are internal.
+- `hasPremiumCompute`, listed in the 2.0.0 notes, was never available on the
+  chart object and is not part of the API.
+- Documentation rewritten against the shipped API, with an API reference
+  generated from `index.d.ts`:
+  https://tapedelta.com/docs/charting-library/api-reference
+
+---
+
+## 2.1.0 — GPU heatmap performance
+
+### Performance
+
+- The heatmap depth field now rasterises into price BUCKETS sized to the
+  zoom instead of one row per price level. Zoomed out, many ticks share a
+  texel and a bucket is at most one pixel tall, so frame cost tracks the
+  pane rather than the depth of the book. The field is bounded by a
+  total-cell ceiling instead of by the level count, so memory no longer
+  grows with how deep the book goes.
+- Buckets fold by MAX, not by sum. A wall keeps its magnitude at every
+  zoom level; summing merged a wall into the quiet levels beside it and
+  the picture went flat at zoom-out.
+- Vertical smoothing is a Gaussian-weighted MAX dilate with a radius of
+  ceil(3 sigma), capped at 64 rows. Sigma is derived from how many price
+  levels a pixel row has to represent — i.e. from the zoom — rather than
+  from texel height, which is always at most a pixel now and so says
+  nothing about how much detail is still resolvable.
+- The colour-window cut-off is picked from a log-binned histogram of the
+  frame instead of a fixed bound.
+
+### Added
+
+- Candles on the tick heatmap — K-line or a per-candle volume / delta
+  profile drawn as a footprint column, built from the recorded tape:
+  `set_kl_enabled`, `set_kl_tf_ms`, `set_kl_style`, `set_kl_body_px`,
+  `set_kl_col_px`, `set_kl_show_values`, `set_kl_text_size`, and the
+  `set_kl_*_color` setters.
+- Tick history encode + replay: `createTickHistoryEncoder()`,
+  `TH_KEYFRAME_MS`.
+- Live L2 + tape ingest stream: `openIngestStream()`, `ingestSupported()`,
+  `setIngestRowBudget()`, `setIngestKeepBookHidden()`.
+- A BBO track on the tick heatmap.
+
+### Notes
+
+- `index.d.ts` does not declare the new entry points yet — they are
+  callable but untyped.
+- RSI and Pullback Signals still render a state you supply; see 2.0.0.
+
+---
+
+## 2.0.0 — Performance & architecture
+
+### Performance
+
+- Indicator pipeline reworked around a columnar state model: series are
+  installed as parallel typed arrays instead of being rebuilt per bar, and
+  the live bar updates one slot per series rather than re-deriving the
+  window. Lower per-bar work on fast feeds and on multi-chart layouts.
+- Bar alignment is a single linear pass with no per-bar allocation.
+
+### BREAKING — RSI and Pullback Signals now need a supplied state
+
+`enableRsi()` and the Pullback Signals overlay no longer compute from
+candles in this package. They RENDER a state you supply:
+
+```js
+chart.setRsiStateJson(json)            // from your own backend
+chart.setMrdPullbackStateJson(json)
+chart.isRsiStateDriven()               // → true once installed
+chart.hasPremiumCompute()              // → false in this build
+```
+
+Enabling either without a state logs a one-off console warning and draws
+an empty pane — it does not throw. Every other indicator (CVD, VRVP, TPO,
+Open Interest, EMA Structure, Smart Ranges, VPIN, Funding Rate, the
+footprint modes, the orderbook/liquidation heatmaps and the DOM ladder) is
+unchanged and still computes locally.
+
+If you need RSI / Pullback computed in-process, stay on `1.6.x` or contact
+us about a licensed build.
+
+### Added
+
+- `setRsiStateJson` / `setMrdPullbackStateJson` — install a computed frame
+  (columnar series + signal objects, aligned onto your bars by timestamp).
+- `applyRsiTickJson` / `applyMrdPullbackTickJson` — update the forming
+  bar's series without re-sending a frame.
+- `clearRsiState` / `clearMrdPullbackState`, `isRsiStateDriven` /
+  `isMrdPullbackStateDriven`, `hasPremiumCompute`.
+
+---
+
+## 1.6.1 — Maintenance
+
+### Updates
+
+- License verification now supports keyed signing (`kid`), so signing keys
+  can be rotated without a lockstep engine release. Keys issued previously
+  carry no `kid` and continue to verify exactly as before — no action needed.
+
+---
+
+## 1.6.2 — Performance update
+
+### Updates
+
+- Engine startup and internal refinements for a snappier load.
+
+---
+
+## 1.6.0 — Performance update
+
+### Updates
+
+- Leaner indicator core: calculation and drawing paths were separated, so
+  recalculation on symbol and timeframe switches does less work per pass.
+
+---
+
+## 1.5.5 — Update
+
+### Updates
+
+- Maintenance release: updated repository and homepage links to the
+  `tapedelta` GitHub organization. No API or engine changes.
+
+---
+
+## 1.5.4 — Update
+
+### Updates
+
+- Orderbook-heatmap signal rendering improvements and minor engine
+  refinements for steadier real-time updates.
+
+---
+
+## 1.5.3 — Performance update
+
+### Updates
+
+- Further interaction and rendering refinements for a snappier feel across
+  desktop and touch devices, with smoother handling of layered overlays and
+  sub-panel sizing.
+
+---
+
+## 1.5.2 — Performance update
+
+### Updates
+
+- Lower-latency cursor and crosshair tracking with smoother panning and
+  interaction, especially on busy charts with many overlays. General
+  rendering pipeline tuning for a more responsive feel.
+
+---
+
+## 1.4.6 — Docs
+
+### Updates
+
+- Corrected the documentation links in the README to point at the
+  Charting Library docs section.
+
+---
+
+## 1.4.5 — Performance update
+
+### Updates
+
+- GPU-accelerated heatmap rendering (WebGL2): the orderbook heatmap now
+  draws on the GPU, so panning and history loading stay smooth with far
+  lower CPU and battery usage on dense, high-resolution heatmaps —
+  noticeably cooler and snappier on mobile devices.
+
+---
+
+## 1.4.4 — Docs
+
+### Updates
+
+- README now links to the live in-browser demos at
+  [tapedelta.com/examples](https://tapedelta.com/examples).
+
+---
+
+## 1.4.3 — Performance update
+
+### Updates
+
+- Smoother indicator loading: chart interaction (pan / zoom) now stays
+  responsive while indicator datasets are ingested, with heavy data
+  updates scheduled to keep the main thread free for input.
+
+---
+
+## 1.4.2 — Performance update
+
+### Updates
+
+- Further heatmap rendering optimizations: smoother chart interaction
+  (pan / zoom) during extended sessions and lower steady-state memory
+  use under continuous streaming.
+
+---
+
+## 1.4.1 — Stability & performance update
+
+### Updates
+
+- Rendering-engine refinements for long-running sessions: more reliable
+  chart viewport interaction and tighter memory bounds on the heatmap
+  pipeline.
+
+---
+
+## 1.4.0 — Perpetual free tier + options GEX views
+
+### Free tier
+
+- The library now runs **without a license key** on a perpetual free
+  tier: candlestick + volume rendering and five basic drawing tools
+  (trendline, horizontal/vertical line, ray, rectangle), single domain,
+  no expiry. A small brand mark links back to the docs.
+- Paid indicators, the depth/DOM/tick microstructure engines, and the
+  advanced drawing set remain license-gated (see 1.3.0). Gating is
+  enforced inside the WASM engine, not in JS.
+
+### New
+
+- `createOptionsSurfaceView` — options GEX surface (3D-style) view.
+- `createOptionsGexHeatmapView` — options GEX strike/expiry heatmap.
+
+### Fixes
+
+- A briefly-unavailable license token degrades to the free tier instead
+  of black-screening the chart.
+
+---
+
+## 1.3.0 — License gating for the standalone microstructure engines
+
+The standalone `createOrderbookBridge` (orderbook depth panel),
+`createDomLadderBridge` (DOM ladder), and `createTickBridge` (tick
+heatmap) factories now enforce the license. They were previously
+ungated — any plan could render them. Each is now **Enterprise-tier**.
+
+### Behaviour
+
+- Pass your license via `licenseKey` (or `key`) to these factories.
+- Without a covering license the panel hard-blocks: it paints a single
+  "Enterprise license required" notice and draws nothing else.
+- The 30-day trial still unlocks them for evaluation.
+
+### Notes
+
+- The main `createChartBridge` and all candle/indicator features are
+  unchanged.
+- No action needed for existing Enterprise integrations — already covered.
+
+---
+
+## 1.2.0 — Plan tiers re-aligned to the engine (data feed is yours)
+
+The library sells the **rendering engine**, not market data — you wire
+your own OHLCV / orderbook / trade feed and the engine draws it. Plan
+tiers now reflect that.
+
+### Feature ladder
+
+- **Standard** — Candlestick, Volume, RSI, RSI Pullback, EMA Structure,
+  Gaussian VWAP Cloud, basic drawing tools. 1 domain.
+- **Professional** — everything in Standard plus the full microstructure
+  suite (Orderbook Heatmap, Footprint, CVD, Open Interest, Funding Rate,
+  Large Trades, VPIN, Stops & Icebergs, Liquidation Heatmap, VRVP, TPO,
+  Smart Ranges) and all drawing tools. 3 domains, web + mobile.
+- **Enterprise** — everything in Professional plus the Custom Indicators
+  (DeltaDSL) plugin engine, white-label, unlimited domains/seats.
+
+### Notes
+
+- Existing Professional licenses keep the full microstructure suite —
+  no change for current customers.
+- Forex Signals is a hosted signal product and is not part of the
+  library SKU.
+
+---
+
+## 1.1.1 — License handling hardened
+
+License checks are harder to bypass. The public API is unchanged and existing keys keep working.
+
+- A chart created without a license key shows an "Activate license →" badge until a valid key is set.
+- The badge texts ("Trial: Nd left →", "License expired →", …) are unchanged.
+
+No code changes required.
+
+---
+
+## 1.0.0 — Security release (breaking change)
+
+> **All `0.x` versions are deprecated and contain a critical license-validation flaw. Please upgrade.**
+
+### Why this release exists
+
+Keys for `0.x` could be created by anyone who had the package. `1.0.0` uses a new key format that
+only we can issue. A `0.x` key does not work with `1.0.0`: email us for a free replacement (same
+plan, same expiry).
+
+### Breaking changes
+
+- **Removed export `generateLicenseKey`.**
+ Keys are issued by us. Remove any call to `generateLicenseKey(...)`.
+
+- **`createChartBridge(canvas, opts)` is fully asynchronous.**
+ No change is needed in code that already used `await createChartBridge(...)`.
+
+- **`chart.setLicenseKey(token)` is now async.**
+ It returns a `Promise<{ valid, plan, … }>`. Callers must `await` it.
+
+- **License key format changed.** Old keys looked like
+ `eyJwIjoiZW50ZXJwcmlzZSIs…` (one base64 segment).
+ New keys have three parts separated by dots. Any code that pattern-matches
+ the old format (e.g. for storage) needs updating.
+
+- **Browser requirement.** Chrome 114+, Firefox 130+, Safari 17+, Edge 114+.
+
+### Non-breaking changes
+
+- Trial mode (`licenseKey: 'trial'` or omitted) still works: 14 days, with a badge.
+- All chart APIs (`setKlines`, `enableVolume`, `start`, drawings, footprint,
+ heatmap, custom indicators) are byte-identical to `0.2.20`.
+
+### Action for existing customers
+
+1. `npm uninstall kline-orderbook-chart`
+2. `npm install kline-orderbook-chart@1.0.0`
+3. Email <support@tapedelta.com> with your previous license key for
+ a free replacement key (same plan, same expiry).
+4. Update any `generateLicenseKey` calls — there should be none in
+ production code; they were only ever used during evaluation.
+5. If you call `chart.setLicenseKey(...)`, add `await`.
+
+### Security advisory
+
+`0.x` versions are deprecated. Upgrade to a current version.
+
+---
+
+## 0.2.x
+
+Frozen. No further releases. See `1.0.0` security advisory above for the
+reason. Existing source-available demos in this repo continue to work in
+trial mode.

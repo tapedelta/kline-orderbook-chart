@@ -1,0 +1,232 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/tapedelta/kline-orderbook-chart/main/assets/media/terminal.jpg" alt="Footprint chart, volume profile and tick heatmap in the Tape Delta terminal, built on kline-orderbook-chart" width="100%" />
+</p>
+
+<h1 align="center">kline-orderbook-chart</h1>
+
+<p align="center">
+  Candlestick chart library for trading products, with an orderbook depth heatmap, footprint chart, volume profiles and order-flow indicators on one canvas.
+</p>
+
+<p align="center">
+  <a href="https://tapedelta.com/docs/charting-library/getting-started"><strong>Documentation</strong></a> ·
+  <a href="https://tapedelta.com/docs/charting-library/api-reference">API reference</a> ·
+  <a href="https://tapedelta.com/examples">Live demos</a> ·
+  <a href="https://tapedelta.com/chart-library/pricing">Pricing</a> ·
+  <a href="./CHANGELOG.md">Changelog</a>
+</p>
+
+<p align="center">
+  <a href="https://www.npmjs.com/package/kline-orderbook-chart"><img alt="npm version" src="https://img.shields.io/npm/v/kline-orderbook-chart?color=0a7cff&label=npm" /></a>
+  <img alt="dependencies" src="https://img.shields.io/badge/dependencies-0-brightgreen" />
+  <img alt="license" src="https://img.shields.io/badge/license-commercial-orange" />
+</p>
+
+---
+
+## Install
+
+```bash
+npm install kline-orderbook-chart
+```
+
+With **Vite**, exclude the package from dependency pre-bundling so the dev server serves its engine file:
+
+```javascript
+// vite.config.js
+export default { optimizeDeps: { exclude: ['kline-orderbook-chart'] } }
+```
+
+Other bundlers and SSR frameworks: see [Getting Started → Bundlers](https://tapedelta.com/docs/charting-library/getting-started#bundlers).
+
+## Quick start
+
+<!-- facts:quickstart -->
+```html
+<div style="width: 100%; height: 600px">
+  <canvas id="chart" style="width: 100%; height: 100%; display: block"></canvas>
+</div>
+```
+
+```javascript
+import { createChartBridge, prefetchEngine } from 'kline-orderbook-chart'
+
+prefetchEngine() // optional: start downloading the engine early
+
+async function mountChart() {
+  const canvas = document.getElementById('chart')
+  const chart = await createChartBridge(canvas, { licenseKey: 'YOUR_LICENSE_KEY' })
+
+  const res = await fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=1000')
+  const rows = await res.json()
+
+  chart.setCandleInterval(3600)                // seconds per candle
+  chart.setPrecision(2)                        // price decimals
+  chart.setKlines(
+    rows.map(r => r[0] / 1000),                // Unix seconds
+    rows.map(r => +r[1]), rows.map(r => +r[2]),
+    rows.map(r => +r[3]), rows.map(r => +r[4]),
+    rows.map(r => +r[5]),
+  )
+  chart.enableVolume()
+  chart.start()
+  new ResizeObserver(() => chart.resize()).observe(canvas.parentElement)
+
+  // Live: update the forming bar; append a new bar when its time starts
+  let lastBar = rows[rows.length - 1][0] / 1000
+  const ws = new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@kline_1h')
+  ws.onmessage = (e) => {
+    const k = JSON.parse(e.data).k
+    const t = k.t / 1000
+    if (t > lastBar) { chart.appendKline(t, +k.o, +k.h, +k.l, +k.c, +k.v); lastBar = t }
+    else chart.updateLastKline(t, +k.o, +k.h, +k.l, +k.c, +k.v)
+  }
+  return chart
+}
+
+mountChart()
+```
+<!-- /facts:quickstart -->
+
+`updateLastKline` changes the forming bar and `appendKline` adds a new one. Call `chart.destroy()` when the component unmounts.
+
+## License keys
+
+| Key | Result |
+|---|---|
+| None | Free tier: candles, volume and basic drawing tools, with a small brand mark. No expiry. |
+| Trial key | Every feature for 30 days, with a "Trial" badge. Get one at [tapedelta.com/chart-library/checkout?plan=trial](https://tapedelta.com/chart-library/checkout?plan=trial). |
+| Paid key | Your plan's features, no watermark, on the domains (web) or app platform (desktop, mobile) in the key. |
+
+Keys are verified on the device; no network request is made. `createChartBridge` never rejects because of a license problem: an invalid key shows a notice on the canvas, an expired paid key keeps working for its grace period (7 days, 30 days for an annual key) and then runs the free tier, and a string that is not a key (such as `'trial'`) runs the free tier. Details: [Licensing](https://tapedelta.com/docs/charting-library/licensing).
+
+## Features
+
+<!-- facts:features -->
+| Area | Included |
+|---|---|
+| Chart types | Candles, hollow candles, bars, line, area, baseline, Heikin Ashi, columns, high-low, step line, line with markers; Renko, range, line break, Kagi and Point & Figure built from your bars; footprint with 28 ready-made styles; TPO chart with 26 ready-made styles |
+| Price scale | Linear, logarithmic, percent; localized month names and number format |
+| Order flow | Orderbook depth heatmap, footprint with stacked imbalances and a statistics table, liquidation heatmap, large trade bubbles, aggregated liquidations |
+| Classic indicators | 27 on every plan: SMA, EMA, WMA, HMA, VWMA, MA ribbon and cross, Bollinger Bands, Keltner, Donchian, Ichimoku, Parabolic SAR, Supertrend, VWAP, MACD, Stochastic, Stochastic RSI, CCI, Williams %R, MFI, Momentum, ROC, ATR, ADX, OBV |
+| Volume and profile | Volume, Volume Heatmap, VRVP, Volume Profile, Delta Profile, TPO / Market Profile with 11 ready-made styles, CVD, VPIN |
+| Structure | RSI, EMA Structure, Gaussian VWAP Cloud, Smart Ranges |
+| Derivatives | Open Interest, Funding Rate |
+| Drawing | Trend lines, horizontals, channels, measure tools, text, emoji, images, brush, path on every plan; Fibonacci, positions, anchored VWAP, fixed-range profile, Elliott and chart patterns on Professional and above |
+| Multi-chart | Crosshair, visible range and drawing sync, compare series, pane order and heights |
+| Custom indicators | JavaScript plugin API (Professional, Enterprise) |
+| Side panels | Orderbook · Depth Profile, DOM Ladder with click trading, Tick Stream, Time & Sales tape (Enterprise) |
+| Options (Enterprise) | GEX levels and profile on the chart, GEX heatmap behind the candles; GEX heatmap, gamma curve and IV surface engines |
+| Interaction | Pan, zoom, pinch, crosshair, price-alert lines, marks, tooltips; keyboard shortcuts you can limit or turn off |
+<!-- /facts:features -->
+
+The library renders data you supply; it does not include market data, application UI (toolbars, settings dialogs, symbol search) or alert delivery.
+
+## Screenshot
+
+The image at the top is the Tape Delta terminal, which is built on this library. Its toolbars, menus and some overlays (iceberg tracking, the gauges) are terminal features and are not part of the library.
+
+## Orderbook heatmap
+
+The depth matrix is row-major `[rows × cols]`: price rows from `yStart` upward, time columns from `xStart`.
+
+```javascript
+const matrix = new Float32Array(rows * cols)
+// matrix[r * cols + c] = resting size at price yStart + r * yStep, time xStart + c * xStep
+chart.setHeatmap(matrix, rows, cols, xStart, xStep, yStart, yStep)
+
+// each new snapshot: one value per price row
+chart.appendHeatmapColumn(column, snapshotTs, yStart, yStep)
+```
+
+## Footprint
+
+```javascript
+chart.setFootprintTickSize(10)
+chart.footprintEnsureLen(candleCount)
+// 5 numbers per trade: [barIndex, price, qty, isBuyerMaker (0|1), tsSec]
+chart.footprintAddTradeBatch(new Float64Array(flatTrades))
+chart.setChartType(1)        // 0 candles, 1 footprint, 2 Renko, 3 TPO
+```
+
+## Drawings
+
+```javascript
+chart.startDrawing('fib')                          // user places it
+const json = chart.exportDrawingsJson()            // save
+chart.importDrawingsJson(json)                     // restore
+chart.onDrawingComplete(() => save(chart.exportDrawingsJson()))
+```
+
+## React
+
+```jsx
+import { useEffect, useRef } from 'react'
+import { createChartBridge } from 'kline-orderbook-chart'
+
+export function Chart({ licenseKey, candles }) {
+  const canvasRef = useRef(null)
+  const chartRef = useRef(null)
+
+  useEffect(() => {
+    let cancelled = false
+    createChartBridge(canvasRef.current, { licenseKey }).then((chart) => {
+      if (cancelled) { chart.destroy(); return }
+      chartRef.current = chart
+      chart.start()
+    })
+    return () => { cancelled = true; chartRef.current?.destroy(); chartRef.current = null }
+  }, [licenseKey])
+
+  useEffect(() => {
+    const chart = chartRef.current
+    if (chart && candles) chart.setKlines(candles.t, candles.o, candles.h, candles.l, candles.c, candles.v)
+  }, [candles])
+
+  return <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} />
+}
+```
+
+Vue, Svelte and resize handling: [framework integration](https://tapedelta.com/docs/charting-library/react-integration).
+
+## TypeScript
+
+The package ships `index.d.ts`. The methods declared there are the supported API, and the [API reference](https://tapedelta.com/docs/charting-library/api-reference) is generated from it. Other members visible on the runtime objects are internal.
+
+## Performance
+
+<!-- facts:performance -->
+Measured on Apple M4 in Chrome 158 with the GPU on, version 2.5.7. Times are CPU time per operation, the median of three fresh browser sessions; the GPU draws in parallel. A 60 Hz display allows 16.7 ms per frame.
+
+| Measurement | Result |
+|---|---|
+| Download, engine and JavaScript (gzip / brotli) | 2.5 MB / 1.8 MB |
+| Engine start: download from a local server and compile | 69 ms |
+| First load of 50,000 bars, through the first frame | 22 ms |
+| Frame, 100,000 bars loaded, default view | 0.2 ms |
+| Frame with volume, RSI and EMA Structure | 0.1 ms |
+| Pan frame | 0.2 ms |
+| Crosshair frame | < 0.1 ms |
+| Live candle update and frame | 0.1 ms |
+| Heatmap column (400 price rows) and frame | 0.1 ms |
+| Frame with all 100,000 bars on screen (zoomed fully out) | 33 ms |
+<!-- /facts:performance -->
+
+## Browser support
+
+Chrome and Edge 90+, Firefox 90+, Safari 15.4+, iOS Safari 15+, Android Chrome 90+.
+
+## Desktop and mobile apps
+
+The package runs in desktop apps built with Electron or Tauri (Professional and Enterprise) and in mobile apps through a web view: Capacitor, Cordova or React Native WebView (Enterprise). Each platform has its own key. There is no native iOS, Android or desktop SDK.
+
+## Versioning and support
+
+- The package follows [Semantic Versioning](https://semver.org/). Breaking changes to the declared API happen only in major versions and are listed in the [changelog](./CHANGELOG.md).
+- Support: <support@tapedelta.com>.
+
+## License
+
+Commercial software. Use requires a license from Tape Delta, except for the free tier described above. See [LICENSE](./LICENSE).
+
+© 2025–2026 Tape Delta. All rights reserved.

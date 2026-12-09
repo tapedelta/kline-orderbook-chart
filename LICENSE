@@ -1,0 +1,189 @@
+KLINE-ORDERBOOK-CHART — COMMERCIAL SOFTWARE LICENSE
+
+Copyright (c) 2025-2026 Tape Delta. All rights reserved.
+License version of 9 December 2026, revision 2.
+
+This license governs the use of the kline-orderbook-chart software, including
+its JavaScript files, engine binaries, type declarations and documentation
+(the "Software"). The Software is licensed, not sold.
+
+1. DEFINITIONS
+
+   "Licensor" means the individual trading as Tape Delta, contact
+   support@tapedelta.com.
+   "Licensee" means the person or organization that obtains a License Key or
+   uses the Software under section 4.
+   "License Key" means the signed key issued by Licensor for a plan
+   (Trial, Standard, Professional or Enterprise), stating the platform (web,
+   desktop or mobile), the authorized web domains or mobile application
+   identifiers, and the expiry date.
+   "Application" means a website, web application, desktop or mobile
+   application developed by Licensee that provides functionality beyond the
+   Software itself.
+
+2. LICENSE GRANT
+
+   Subject to this license and payment of the applicable fees, Licensor grants
+   Licensee a non-exclusive, non-transferable, worldwide license, for the term
+   of the License Key, to:
+
+   a. use the Software to develop, test and operate Applications;
+   b. use the features included in the plan of the License Key, on the
+      platform, domains or application identifiers stated in it;
+   c. distribute the Software to end users solely as an integrated part of an
+      Application, including in the Application's web bundle;
+   d. use the Software in commercial and paid Applications, including
+      Applications that provide analytics, screeners, signals or alerts of
+      their own.
+
+   Each License Key covers one Application. Each further Application needs
+   its own License Key. A License Key places no limit on the number of end
+   users, sessions, page views or traffic of its Application. The plan limits
+   the number of developers who work with the Software and the number of
+   domain entries in a web License Key: one developer and one domain for
+   Standard, five developers and three domains for Professional, ten
+   developers and five domains for Enterprise. A wildcard entry such as
+   *.example.com counts as one domain. For the same Application, Licensor
+   issues separate License Keys for development, staging and each platform of
+   the plan on request at no extra charge.
+
+   A Licensee that is, or builds the Application for, a broker, an exchange
+   or trading venue, a proprietary trading firm, or another firm licensed or
+   regulated by a financial services authority, needs an Enterprise License
+   Key under a written agreement with Licensor.
+
+   Development and testing in a browser on localhost, 127.0.0.1 and [::1]
+   need no domain in the License Key. Desktop and mobile Applications require
+   a License Key issued for that platform, in development and in production.
+
+3. TRIAL
+
+   A Trial License Key grants the rights of section 2 for evaluation only, for
+   the period stated in the key (30 days unless otherwise stated). A trial
+   chart shows a trial badge. Trial use in production is not permitted.
+
+4. FREE TIER
+
+   Without a License Key the Software runs with a reduced feature set (candles,
+   volume and basic drawing tools) and displays a Tape Delta brand mark.
+   Licensee may use the free tier in Applications, including in production,
+   provided the brand mark is not removed, hidden or obscured. Sections 5 and
+   9 to 13 apply to free tier use.
+
+5. RESTRICTIONS
+
+   Licensee shall not:
+
+   a. sell, sublicense, rent or distribute the Software on its own, or as part
+      of a product whose primary purpose is to provide charting components or
+      a charting library to developers;
+   b. share a License Key with third parties or use it outside the platform,
+      domains and application identifiers it states;
+   c. reverse engineer, decompile or disassemble the Software, except to the
+      extent applicable law expressly permits it despite this restriction;
+   d. remove, alter or circumvent the license verification, watermark, trial
+      badge or proprietary notices of the Software;
+   e. use the Software in violation of applicable law.
+
+6. TERM AND EXPIRY
+
+   A License Key is valid until the expiry date it contains. During the grace
+   period after the expiry of a paid License Key (7 days for a monthly key,
+   30 days for an annual key, as stated in the key) the Software keeps the
+   plan's features and displays a renewal notice. After that period, and
+   immediately for a Trial License Key, the Software runs as the free tier of
+   section 4 with a license notice until a valid License Key is supplied.
+   Licensee's data and settings are not affected. In the free tier, features
+   outside it, including the Orderbook, DOM Ladder, Tick Stream and Time &
+   Sales panels, show a license notice instead of their content. This applies
+   to every version of the Software. Renewal is made by issuing a new License
+   Key, which Licensee supplies to the Software without other changes to the
+   Application.
+
+   Each paid License Key is bought with a one-time payment for a period of one
+   month or one year. It does not renew automatically, and no further payment
+   is taken without a new purchase. Licensor emails a reminder 14 days and 3
+   days before the expiry date. A renewal is a new purchase at the list price
+   at the time of purchase, with the features the plan includes at that time.
+   A License Key bought while the previous one for the same plan is still
+   valid starts at the previous expiry date. A change of prices or plans does
+   not affect a License Key already issued, which keeps its features until it
+   expires. Fees are non-refundable, except for a duplicate charge, a billing
+   error by Licensor, or where applicable law requires a refund.
+
+   Licensor issues an invoice in US dollars for each purchase, to the legal
+   name and billing details Licensee records on its account, and a payment
+   confirmation once the payment is received.
+
+   Licensor may terminate this license if Licensee materially breaches it and
+   does not cure the breach within 30 days of written notice.
+
+7. UPDATES AND SUPPORT
+
+   During the term of a paid License Key, Licensee may use every version of the
+   Software released in that term. Support is provided by email at
+   support@tapedelta.com, with the first-response targets published on the
+   licensing page of the documentation. The Software runs within the
+   Application and Licensor operates no service for it, so no availability
+   commitment applies. Service levels beyond this section require a separate
+   written agreement.
+
+8. CONTINUITY
+
+   If Licensor announces the end of the Software, or releases no new version
+   of it for twelve consecutive months, Licensor shall issue, without further
+   fee, to each Licensee holding a paid Enterprise License Key that is valid
+   at that time a perpetual License Key for the last version released during
+   that License Key's term, with the same plan features, platforms, domains
+   and application identifiers. A perpetual License Key includes no updates
+   or support. Sections 5 and 9 to 13 continue to apply to it.
+
+9. DATA
+
+   The Software verifies License Keys on the device and does not send usage or
+   personal data to Licensor. In worker rendering mode the panel engines load
+   a font stylesheet from fonts.googleapis.com unless the `fontUrl` option
+   points to a stylesheet on Licensee's own host or is empty; the main-thread
+   rendering mode loads nothing. The Software makes no other network request.
+
+10. INTELLECTUAL PROPERTY
+
+   The Software is the property of Licensor and is protected by copyright and
+   trade secret law. All rights not expressly granted are reserved.
+
+11. WARRANTY DISCLAIMER AND LIMITATION OF LIABILITY
+
+   THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+   IMPLIED, INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+   PARTICULAR PURPOSE AND NON-INFRINGEMENT. THE SOFTWARE DISPLAYS DATA SUPPLIED
+   BY LICENSEE AND DOES NOT PROVIDE FINANCIAL ADVICE.
+
+   TO THE EXTENT PERMITTED BY LAW, LICENSOR SHALL NOT BE LIABLE FOR INDIRECT,
+   INCIDENTAL, SPECIAL, CONSEQUENTIAL OR PUNITIVE DAMAGES, OR FOR LOSS OF
+   PROFITS, DATA OR TRADING LOSSES. LICENSOR'S TOTAL LIABILITY SHALL NOT EXCEED
+   THE FEES PAID BY LICENSEE FOR THE SOFTWARE IN THE TWELVE MONTHS BEFORE THE
+   CLAIM.
+
+12. GOVERNING LAW
+
+   This license is governed by the laws of the Socialist Republic of Vietnam.
+   Disputes are subject to the exclusive jurisdiction of the competent courts
+   of Vietnam. The United Nations Convention on Contracts for the
+   International Sale of Goods does not apply.
+
+13. AGREEMENT AND CHANGES
+
+   This license is the entire agreement between Licensor and Licensee for the
+   Software. The Terms of Use, Disclaimer and other terms of the Tape Delta
+   website and platform do not apply to the Software. A written agreement or
+   order signed by Licensor for a Licensee prevails over this license where
+   they differ; otherwise this license prevails over any other document.
+
+   Licensor may publish a new version of this license. A new version applies
+   to License Keys issued after its publication and does not reduce the rights
+   of a License Key already issued.
+
+14. CONTACT
+
+   Licensing and support: support@tapedelta.com
+   Website: https://tapedelta.io

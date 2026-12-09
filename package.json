@@ -1,0 +1,27 @@
+{
+  "name": "kline-orderbook-chart",
+  "private": true,
+  "description": "Repository of the kline-orderbook-chart npm package: README, changelog, license and a demo app. Install from npm: npm install kline-orderbook-chart.",
+  "homepage": "https://tapedelta.com/docs/charting-library/getting-started",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/tapedelta/kline-orderbook-chart.git"
+  },
+  "keywords": [
+    "orderbook-heatmap",
+    "kline-heatmap",
+    "candlestick-orderbook",
+    "footprint-chart",
+    "crypto-chart",
+    "trading-chart",
+    "liquidation-heatmap",
+    "volume-profile",
+    "market-depth",
+    "orderbook-depth-chart",
+    "canvas",
+    "chart",
+    "heatmap",
+    "kline-orderbook-chart"
+  ],
+  "license": "SEE LICENSE IN LICENSE"
+}
