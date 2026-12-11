@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="https://tapedelta.com/docs/charting-library/getting-started"><strong>Documentation</strong></a> ·
-  <a href="https://tapedelta.com/docs/charting-library/api-reference">API reference</a> ·
-  <a href="https://tapedelta.com/examples">Live demos</a> ·
-  <a href="https://tapedelta.com/chart-library/pricing">Pricing</a> ·
+  <a href="https://tapedelta.io/docs/charting-library/getting-started"><strong>Documentation</strong></a> ·
+  <a href="https://tapedelta.io/docs/charting-library/api-reference">API reference</a> ·
+  <a href="https://tapedelta.io/examples">Live demos</a> ·
+  <a href="https://tapedelta.io/pricing">Pricing</a> ·
   <a href="https://tapedelta.io/releases">Release notes</a> ·
   <a href="./CHANGELOG.md">Changelog</a>
 </p>
@@ -38,7 +38,7 @@ With **Vite**, exclude the package from dependency pre-bundling so the dev serve
 export default { optimizeDeps: { exclude: ['kline-orderbook-chart'] } }
 ```
 
-Other bundlers and SSR frameworks: see [Getting Started → Bundlers](https://tapedelta.com/docs/charting-library/getting-started#bundlers).
+Other bundlers and SSR frameworks: see [Getting Started → Bundlers](https://tapedelta.io/docs/charting-library/getting-started#bundlers).
 
 ## Quick start
 
@@ -96,10 +96,10 @@ mountChart()
 | Key | Result |
 |---|---|
 | None | Free tier: candles, volume and basic drawing tools, with a small brand mark. No expiry. |
-| Trial key | Every feature for 30 days, with a "Trial" badge. Get one at [tapedelta.com/chart-library/checkout?plan=trial](https://tapedelta.com/chart-library/checkout?plan=trial). |
+| Trial key | Every feature for 30 days, with a "Trial" badge. Get one at [tapedelta.io/checkout?plan=trial](https://tapedelta.io/checkout?plan=trial). |
 | Paid key | Your plan's features, no watermark, on the domains (web) or app platform (desktop, mobile) in the key. |
 
-Keys are verified on the device; no network request is made. `createChartBridge` never rejects because of a license problem: an invalid key shows a notice on the canvas, an expired paid key keeps working for its grace period (7 days, 30 days for an annual key) and then runs the free tier, and a string that is not a key (such as `'trial'`) runs the free tier. Details: [Licensing](https://tapedelta.com/docs/charting-library/licensing).
+Keys are verified on the device; no network request is made. `createChartBridge` never rejects because of a license problem: an invalid key shows a notice on the canvas, an expired paid key keeps working for its grace period (7 days, 30 days for an annual key) and then runs the free tier, and a string that is not a key (such as `'trial'`) runs the free tier. Details: [Licensing](https://tapedelta.io/docs/charting-library/licensing).
 
 ## Features
 
@@ -123,9 +123,16 @@ Keys are verified on the device; no network request is made. `createChartBridge`
 
 The library renders data you supply; it does not include market data, application UI (toolbars, settings dialogs, symbol search) or alert delivery.
 
-## Screenshot
+## The app built on it
 
-The image at the top is the Tape Delta terminal, which is built on this library. Its toolbars, menus and some overlays (iceberg tracking, the gauges) are terminal features and are not part of the library.
+The image at the top is the **[Tape Delta terminal](https://tapedelta.com)** — our own trading product, running this same engine in production every day. It is where the library's features are proven before they ship here, and it is how you can see them on a live market without integrating anything:
+
+- **Web terminal:** [tapedelta.com](https://tapedelta.com)
+- **Desktop and mobile apps:** [tapedelta.com](https://tapedelta.com) — the engine in an Electron app and in the native apps.
+
+The terminal's own chrome — toolbars, menus, settings dialogs and some overlays (iceberg tracking, the gauges) — belongs to that product, not to this package. The UI the library does ship a copy of is in [`examples/starter`](https://github.com/tapedelta/kline-orderbook-chart/tree/main/examples/starter).
+
+Everything about the **library** — docs, demos, pricing, release notes, account — lives on [tapedelta.io](https://tapedelta.io).
 
 ## Orderbook heatmap
 
@@ -188,11 +195,11 @@ export function Chart({ licenseKey, candles }) {
 }
 ```
 
-Vue, Svelte and resize handling: [framework integration](https://tapedelta.com/docs/charting-library/react-integration).
+Vue, Svelte and resize handling: [framework integration](https://tapedelta.io/docs/charting-library/react-integration).
 
 ## TypeScript
 
-The package ships `index.d.ts`. The methods declared there are the supported API, and the [API reference](https://tapedelta.com/docs/charting-library/api-reference) is generated from it. Other members visible on the runtime objects are internal.
+The package ships `index.d.ts`. The methods declared there are the supported API, and the [API reference](https://tapedelta.io/docs/charting-library/api-reference) is generated from it. Other members visible on the runtime objects are internal.
 
 ## Performance
 
