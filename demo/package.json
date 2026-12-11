@@ -10,7 +10,7 @@
     "start": "concurrently \"npm run server\" \"npm run dev\""
   },
   "dependencies": {
-    "kline-orderbook-chart": "^2.5.8",
+    "kline-orderbook-chart": "^2.5.9",
     "vue": "^3.5.0"
   },
   "devDependencies": {

@@ -5,6 +5,32 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.5.9 — 2026-12-11
+
+No API changes. Upgrade from any earlier version.
+
+### The last price moves as one block
+
+- The last-price line, its axis tag and the live candle body glide toward each new price
+  together. They can no longer sit at different prices while the bar forms, and a fast move
+  snaps instead of trailing the market. The tag number and its up / down colour stay on the
+  real close, so the number is never wrong.
+- Footprint and cluster bars read the same value, so the live column matches the line.
+- On by default. `chart.setLastPriceSmooth(false)` keeps the line on the exact close;
+  `chart.setLastPriceSmoothResponse(factor)` sets how fast it glides.
+
+### Fixes
+
+- A price-axis label is hidden only when a tag covers it completely. A partial overlap keeps
+  both labels readable — before, a label vanished as soon as a tag touched its edge.
+- Wheel and pinch on the price axis scale around the middle of the axis, so the visible range
+  stays put instead of drifting toward the pointer.
+- Volume Bubble: one outsized print no longer lifts the baseline enough to shrink every bubble
+  after it.
+- Tick Stream: two trade tags side by side keep a hairline of air, so their frames never merge.
+
+---
+
 ## 2.5.8 — 2026-12-10
 
 No API changes. Upgrade from any earlier version.
