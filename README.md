@@ -13,6 +13,7 @@
   <a href="https://tapedelta.com/docs/charting-library/api-reference">API reference</a> ·
   <a href="https://tapedelta.com/examples">Live demos</a> ·
   <a href="https://tapedelta.com/chart-library/pricing">Pricing</a> ·
+  <a href="https://tapedelta.io/releases">Release notes</a> ·
   <a href="./CHANGELOG.md">Changelog</a>
 </p>
 
@@ -218,12 +219,18 @@ Chrome and Edge 90+, Firefox 90+, Safari 15.4+, iOS Safari 15+, Android Chrome 9
 
 ## Desktop and mobile apps
 
-The package runs in desktop apps built with Electron or Tauri (Professional and Enterprise) and in mobile apps through a web view: Capacitor, Cordova or React Native WebView (Enterprise). Each platform has its own key. There is no native iOS, Android or desktop SDK.
+The package runs in desktop apps built with Electron or Tauri (Professional and Enterprise) and in mobile apps through a web view: Capacitor, Cordova or React Native WebView (Enterprise). Each platform has its own key. A native iOS and Android SDK (XCFramework and AAR, Swift and Kotlin API) is in demo on the Enterprise plan — not on sale yet. There is no desktop SDK.
 
-## Versioning and support
+## Versioning, support and continuity
 
-- The package follows [Semantic Versioning](https://semver.org/). Breaking changes to the declared API happen only in major versions and are listed in the [changelog](./CHANGELOG.md).
-- Support: <support@tapedelta.com>.
+- **Versioning.** [Semantic Versioning](https://semver.org/). Breaking changes to the declared API happen only in major versions, and are listed in the [changelog](./CHANGELOG.md).
+- **Release cadence.** 39 versions since April 2026, most weeks several. Every version has notes: [release notes](https://tapedelta.io/releases) ·
+  [GitHub releases](https://github.com/tapedelta/kline-orderbook-chart/releases) · [CHANGELOG](./CHANGELOG.md).
+- **Support.** Email <support@tapedelta.com>. First response, in business days: 1 (Enterprise), 2 (Professional), 3 (Standard), best effort on the free tier and the trial.
+- **No uptime SLA, by design.** The library runs inside your application; it calls no server of ours, at install or at runtime. Nothing of ours can be down for your users, so there is nothing to put an uptime SLA on. You host `dist/` yourself and the key is verified offline.
+- **Continuity.** If the product ends, or no new version ships for twelve months, every valid paid Enterprise key is replaced — at no cost — with a **perpetual key** for the last version released in its term, same features, platforms and domains (LICENSE §8).
+- **Who you are buying from.** Tape Delta, the trading name of an individual developer, Vietnam — the licensor named in the [LICENSE](./LICENSE). Invoices are issued to your company on request.
+- **Source.** This repository publishes the built package, the examples and the docs. The engine's sources stay private, which is why the history is short: it is a published artifact, not a mirror of development.
 
 ## License
 
