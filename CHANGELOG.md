@@ -5,6 +5,24 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## 2.5.10 — 2026-12-11
+
+- LICENSE revision 3 of 11 December 2026, answering what buyers asked before signing: a
+  multi-tenant product is ONE application however many customers it serves; an application may run
+  on the domains its key lists, including domains belonging to the licensee's own customers; an
+  Enterprise licensee may remove every visible mark of the library and ship it under its own brand;
+  and a perpetual key issued under the continuity clause keeps every feature of the plan working
+  with no time limit and with nothing of ours in the path.
+- A plan can be bought outright: a perpetual key licenses the features in every version up to the
+  one it states, with no time limit, plus 12 months of new versions and support (LICENSE 6A). A
+  build above that version runs as the free tier with "Version not licensed" and says which version
+  the key covers — it never blocks or blanks the chart.
+- Performance: the published figures now carry p95 next to the median, plus a load run — many
+  charts on one page for an hour, an orderbook stream, memory before and after `destroy()`, and the
+  same with the processor throttled.
+
+---
+
 ## 2.5.9 — 2026-12-11
 
 No API changes. Upgrade from any earlier version.

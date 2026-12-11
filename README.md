@@ -125,10 +125,10 @@ The library renders data you supply; it does not include market data, applicatio
 
 ## The app built on it
 
-The image at the top is the **[Tape Delta terminal](https://tapedelta.com)** — our own trading product, running this same engine in production every day. It is where the library's features are proven before they ship here, and it is how you can see them on a live market without integrating anything:
+The image at the top is the **Tape Delta terminal** — our own trading product, running this same engine in production every day, on live markets, for real traders. It is where every feature of this library is proven before it ships here, and it is the fastest way to see the engine under load without integrating anything:
 
-- **Web terminal:** [tapedelta.com](https://tapedelta.com)
-- **Desktop and mobile apps:** [tapedelta.com](https://tapedelta.com) — the engine in an Electron app and in the native apps.
+- **Open the terminal:** **[app.tapedelta.com](https://app.tapedelta.com/)** — footprint, orderbook heatmap, volume profiles and the tick chart on live data.
+- **About the product:** [tapedelta.com](https://tapedelta.com) — the same engine in the web app, in an Electron desktop app and in the native mobile apps.
 
 The terminal's own chrome — toolbars, menus, settings dialogs and some overlays (iceberg tracking, the gauges) — belongs to that product, not to this package. The UI the library does ship a copy of is in [`examples/starter`](https://github.com/tapedelta/kline-orderbook-chart/tree/main/examples/starter).
 
@@ -204,20 +204,20 @@ The package ships `index.d.ts`. The methods declared there are the supported API
 ## Performance
 
 <!-- facts:performance -->
-Measured on Apple M4 in Chrome 158 with the GPU on, version 2.5.9. Times are CPU time per operation, the median of three fresh browser sessions; the GPU draws in parallel. A 60 Hz display allows 16.7 ms per frame.
+Measured on Apple M4 in Chrome 158 with the GPU on, version 2.5.10. Times are CPU time per operation, the median of three fresh browser sessions; the GPU draws in parallel. A 60 Hz display allows 16.7 ms per frame.
 
-| Measurement | Result |
-|---|---|
-| Download, engine and JavaScript (gzip / brotli) | 2.5 MB / 1.8 MB |
-| Engine start: download from a local server and compile | 73 ms |
-| First load of 50,000 bars, through the first frame | 26 ms |
-| Frame, 100,000 bars loaded, default view | 0.2 ms |
-| Frame with volume, RSI and EMA Structure | 0.1 ms |
-| Pan frame | 0.2 ms |
-| Crosshair frame | < 0.1 ms |
-| Live candle update and frame | 0.1 ms |
-| Heatmap column (400 price rows) and frame | 0.1 ms |
-| Frame with all 100,000 bars on screen (zoomed fully out) | 38 ms |
+| Measurement | Median | p95 |
+|---|---|---|
+| Download, engine and JavaScript (gzip / brotli) | 2.5 MB / 1.8 MB | — |
+| Engine start: download from a local server and compile | 115 ms | — |
+| First load of 50,000 bars, through the first frame | 40 ms | — |
+| Frame, 100,000 bars loaded, default view | 0.2 ms | 0.6 ms |
+| Frame with volume, RSI and EMA Structure | 0.1 ms | 0.2 ms |
+| Pan frame | 0.2 ms | 0.4 ms |
+| Crosshair frame | < 0.1 ms | 0.2 ms |
+| Live candle update and frame | 0.2 ms | 0.3 ms |
+| Heatmap column (400 price rows) and frame | 0.1 ms | 0.3 ms |
+| Frame with all 100,000 bars on screen (zoomed fully out) | 35 ms | 55 ms |
 <!-- /facts:performance -->
 
 ## Browser support

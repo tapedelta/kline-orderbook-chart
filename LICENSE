@@ -1,7 +1,7 @@
 KLINE-ORDERBOOK-CHART — COMMERCIAL SOFTWARE LICENSE
 
 Copyright (c) 2025-2026 Tape Delta. All rights reserved.
-License version of 9 December 2026, revision 2.
+License version of 11 December 2026, revision 3.
 
 This license governs the use of the kline-orderbook-chart software, including
 its JavaScript files, engine binaries, type declarations and documentation
@@ -17,9 +17,17 @@ its JavaScript files, engine binaries, type declarations and documentation
    (Trial, Standard, Professional or Enterprise), stating the platform (web,
    desktop or mobile), the authorized web domains or mobile application
    identifiers, and the expiry date.
+   "Perpetual License Key" means a License Key bought outright under section
+   6A: it does not expire, and it states the highest version of the Software
+   it licenses.
    "Application" means a website, web application, desktop or mobile
    application developed by Licensee that provides functionality beyond the
-   Software itself.
+   Software itself. One product of Licensee is one Application however many
+   of Licensee's own customers, accounts, tenants or workspaces it serves:
+   a multi-tenant service is one Application, and the number of end users
+   is never limited. What a License Key limits is the platform, the domains
+   or application identifiers it states, and the number of developers of
+   the plan.
 
 2. LICENSE GRANT
 
@@ -47,10 +55,24 @@ its JavaScript files, engine binaries, type declarations and documentation
    issues separate License Keys for development, staging and each platform of
    the plan on request at no extra charge.
 
+   Licensee may operate the Application on every domain its License Key
+   states, including domains belonging to Licensee's own customers, and may
+   serve those customers from it. Further domains are added to the License
+   Key, or issued as further License Keys, at the price of the plan; a
+   wildcard entry covers a domain and its sub-domains.
+
    A Licensee that is, or builds the Application for, a broker, an exchange
    or trading venue, a proprietary trading firm, or another firm licensed or
    regulated by a financial services authority, needs an Enterprise License
    Key under a written agreement with Licensor.
+
+   White-label (Enterprise only). Under an Enterprise License Key, Licensee
+   may present the Application entirely under its own brand and may remove or
+   replace every visible mark of the Software inside the Application — the
+   watermark, the brand logo and any other visible attribution — and is not
+   required to credit Licensor. The copyright and license notices inside the
+   Software's files, and the license verification itself, stay as they are;
+   section 5(d) applies to those, not to the visible marks.
 
    Development and testing in a browser on localhost, 127.0.0.1 and [::1]
    need no domain in the License Key. Desktop and mobile Applications require
@@ -81,8 +103,11 @@ its JavaScript files, engine binaries, type declarations and documentation
       domains and application identifiers it states;
    c. reverse engineer, decompile or disassemble the Software, except to the
       extent applicable law expressly permits it despite this restriction;
-   d. remove, alter or circumvent the license verification, watermark, trial
-      badge or proprietary notices of the Software;
+   d. remove, alter or circumvent the license verification, the watermark,
+      the trial badge or the copyright and license notices in the Software's
+      files, except that an Enterprise Licensee may remove or replace the
+      visible marks of the Software inside its Application as section 2
+      permits;
    e. use the Software in violation of applicable law.
 
 6. TERM AND EXPIRY
@@ -118,10 +143,40 @@ its JavaScript files, engine binaries, type declarations and documentation
    Licensor may terminate this license if Licensee materially breaches it and
    does not cure the breach within 30 days of written notice.
 
+6A. PERPETUAL LICENSE
+
+   As an alternative to a monthly or annual License Key, Licensee may buy a
+   Perpetual License Key for a plan, with a one-time payment. It does not
+   expire, is not renewed and carries no further payment.
+
+   A Perpetual License Key licenses:
+
+   a. the features of its plan, in every version of the Software up to the
+      highest version the key states, with no time limit;
+   b. every version released in the 12 months after the purchase, which are
+      added by issuing a key that states the later version at no extra charge;
+   c. support under section 7 for those same 12 months.
+
+   After those 12 months, Licensee may buy a further 12 months of versions and
+   support at the price then listed, or keep using the Software with no further
+   payment at the version the key states. The Software refuses nothing in that
+   case: it keeps the plan's features at that version, with no time limit.
+
+   A version released after the key's highest version is not licensed by it.
+   The Software verifies the key on the device, and a build above that version
+   runs as the free tier of section 4 with a notice naming the reason; it does
+   not stop, blank or disable the Application. Sections 5 and 9 to 13 apply to
+   a Perpetual License Key as to any other.
+
+   Nothing of Licensor's has to exist or respond for a Perpetual License Key to
+   keep working: Licensee serves the Software's files from its own hosting and
+   the key is verified on the device.
+
 7. UPDATES AND SUPPORT
 
    During the term of a paid License Key, Licensee may use every version of the
-   Software released in that term. Support is provided by email at
+   Software released in that term; for a Perpetual License Key, section 6A says
+   which versions it licenses. Support is provided by email at
    support@tapedelta.com, with the first-response targets published on the
    licensing page of the documentation. The Software runs within the
    Application and Licensor operates no service for it, so no availability
@@ -137,6 +192,11 @@ its JavaScript files, engine binaries, type declarations and documentation
    that License Key's term, with the same plan features, platforms, domains
    and application identifiers. A perpetual License Key includes no updates
    or support. Sections 5 and 9 to 13 continue to apply to it.
+
+   A perpetual License Key keeps every feature of its plan working, with no
+   time limit: Licensee serves the Software's files from its own hosting, and
+   the key is verified on the device, so nothing of Licensor's has to exist or
+   respond for the Application to keep running.
 
 9. DATA
 
