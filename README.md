@@ -221,6 +221,19 @@ Chrome and Edge 90+, Firefox 90+, Safari 15.4+, iOS Safari 15+, Android Chrome 9
 
 The package runs in desktop apps built with Electron or Tauri (Professional and Enterprise) and in mobile apps through a web view: Capacitor, Cordova or React Native WebView (Enterprise). Each platform has its own key. A native iOS and Android SDK (XCFramework and AAR, Swift and Kotlin API) is in demo on the Enterprise plan — not on sale yet. There is no desktop SDK.
 
+## Starter UI kit
+
+The library draws charts; a terminal also needs a toolbar, instrument search, timeframes, an
+indicator dialog, a watchlist, a right-click menu and saved layouts. Those are in
+[`examples/starter`](https://github.com/tapedelta/kline-orderbook-chart/tree/main/examples/starter)
+— plain JavaScript and CSS, MIT, with a 1 / 2 / 4 chart grid, a datafeed you repoint at your own
+data, an indicator dialog generated from each indicator's schema, and a `destroy()` on every cell.
+
+```bash
+git clone https://github.com/tapedelta/kline-orderbook-chart
+cd kline-orderbook-chart/examples/starter && npm install && npm run dev
+```
+
 ## Versioning, support and continuity
 
 - **Versioning.** [Semantic Versioning](https://semver.org/). Breaking changes to the declared API happen only in major versions, and are listed in the [changelog](./CHANGELOG.md).

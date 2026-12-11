@@ -1,0 +1,19 @@
+{
+  "name": "kline-orderbook-chart-starter",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Terminal UI around kline-orderbook-chart: toolbar, symbol search, timeframes, indicator dialog, watchlist, context menu, layouts and a 1/2/4 chart grid. Copy it into your app.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "kline-orderbook-chart": "^2.5.9"
+  },
+  "devDependencies": {
+    "vite": "^6.0.0"
+  }
+}
