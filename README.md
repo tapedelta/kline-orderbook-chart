@@ -5,7 +5,7 @@
 <h1 align="center">kline-orderbook-chart</h1>
 
 <p align="center">
-  Candlestick chart library for trading products, with an orderbook depth heatmap, footprint chart, volume profiles and order-flow indicators on one canvas.
+  Candlestick chart library for trading products, with an orderbook depth heatmap, tick heatmap, footprint chart, TPO / market profile, volume profiles and order-flow indicators.
 </p>
 
 <p align="center">
@@ -157,6 +157,29 @@ chart.footprintAddTradeBatch(new Float64Array(flatTrades))
 chart.setChartType(1)        // 0 candles, 1 footprint, 2 Renko, 3 TPO
 ```
 
+## TPO chart
+
+```javascript
+chart.setChartType('tpo')
+chart.setTpoChartSettings({ levels: { poc: { show: true, extend: 'until_touched' } } })
+const s = chart.getTpoChartSession(chart.getTpoChartSessionAt(x))   // { poc, vah, val, high, low, volume, delta, … }
+```
+
+## Tick heatmap
+
+The order book as a heatmap over time, trades as bubbles (Enterprise). [Guide](https://tapedelta.io/docs/charting-library/tick-heatmap)
+
+```javascript
+import { createTickBridge } from 'kline-orderbook-chart'
+
+const tick = await createTickBridge(canvas, { licenseKey, tickSize: 0.1, pricePrecision: 1 })
+tick.setHeatmapPriceScale({ byPrice: true })
+tick.start()
+tick.pushBook(tsMs, bidsFlat, asksFlat, mid)     // each book snapshot
+tick.pushTrade(tsMs, price, qty, side)           // side 0 = buy, 1 = sell
+tick.setTickSettings({ tk_palette: '9' })        // every panel setting, see getTickSettingsSchema()
+```
+
 ## Drawings
 
 ```javascript
@@ -204,20 +227,20 @@ The package ships `index.d.ts`. The methods declared there are the supported API
 ## Performance
 
 <!-- facts:performance -->
-Measured on Apple M4 in Chrome 158 with the GPU on, version 2.5.10. Times are CPU time per operation, the median of three fresh browser sessions; the GPU draws in parallel. A 60 Hz display allows 16.7 ms per frame.
+Measured on Apple M4 in Chrome 158 with the GPU on, version 2.5.11. Times are CPU time per operation, the median of three fresh browser sessions; the GPU draws in parallel. A 60 Hz display allows 16.7 ms per frame.
 
 | Measurement | Median | p95 |
 |---|---|---|
-| Download, engine and JavaScript (gzip / brotli) | 2.5 MB / 1.8 MB | — |
-| Engine start: download from a local server and compile | 115 ms | — |
-| First load of 50,000 bars, through the first frame | 40 ms | — |
-| Frame, 100,000 bars loaded, default view | 0.2 ms | 0.6 ms |
+| Download, engine and JavaScript (gzip / brotli) | 2.6 MB / 1.9 MB | — |
+| Engine start: download from a local server and compile | 96 ms | — |
+| First load of 50,000 bars, through the first frame | 20 ms | — |
+| Frame, 100,000 bars loaded, default view | 0.2 ms | 0.3 ms |
 | Frame with volume, RSI and EMA Structure | 0.1 ms | 0.2 ms |
-| Pan frame | 0.2 ms | 0.4 ms |
+| Pan frame | 0.2 ms | 0.9 ms |
 | Crosshair frame | < 0.1 ms | 0.2 ms |
-| Live candle update and frame | 0.2 ms | 0.3 ms |
-| Heatmap column (400 price rows) and frame | 0.1 ms | 0.3 ms |
-| Frame with all 100,000 bars on screen (zoomed fully out) | 35 ms | 55 ms |
+| Live candle update and frame | 0.1 ms | 0.2 ms |
+| Heatmap column (400 price rows) and frame | 0.1 ms | 0.2 ms |
+| Frame with all 100,000 bars on screen (zoomed fully out) | 35 ms | 51 ms |
 <!-- /facts:performance -->
 
 ## Browser support

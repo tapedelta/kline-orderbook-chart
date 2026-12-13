@@ -5,6 +5,54 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ---
 
+## Unreleased
+
+- TPO chart and TPO profile: value area and point of control refined.
+- Footprint imbalances refined. New setting: `footprintSetStackedImbalanceZeroMinPct(pct)`, also
+  `si_zero_min_pct` in `setFootprintSettings` (default 10).
+
+- Tick heatmap is in the API Reference, with a guide: create it, feed books and trades, load history,
+  change settings. New: `beginOlderData()` / `olderBook()` / `olderTrade()` / `endOlderData()` load
+  data older than the chart holds while live keeps streaming.
+- Tick heatmap `tk_cell_style`: glow rows or flat cells, as a setting.
+- TPO chart: every setting as data — `getTpoChartSettingsSchema()`, `getTpoChartSettings()`,
+  `setTpoChartSettings(partial)`, `resetTpoChartSettings()`; your own bars — `setTpoChartBars()`, `pushTpoChartBar()`,
+  `setTpoChartTickSize()`; each session's POC, value area, range, volume, delta, single prints and poor
+  high / low — `getTpoChartSessionAt(x)`, `getTpoChartSession(id)`; split and merge sessions.
+- Footprint: every setting as data — `getFootprintSettingsSchema()`, `getFootprintSettings()`,
+  `setFootprintSettings(partial)`, `resetFootprintSettings()` — and `footprintBarCount()`,
+  `footprintClearBar()`, `footprintStackedZoneCount()`, `footprintSignalCount()`,
+  `footprintSideMissing()`, `onFootprintSideChange()`, `footprintRecomputeStackedImbalances()`.
+- Tick heatmap trade bubbles are anti-aliased and shaded on native hosts as in the browser.
+
+- Tick heatmap: every setting the panel has is now in the public API — `getTickSettingsSchema()`
+  (groups, rows with their kind, range, choices, default and the condition that enables them),
+  `getTickSettings()`, `setTickSettings(partial)` and `resetTickSettings()`. Keys are the schema's or
+  the names the web app saves them under, mixed freely; unknown keys are refused by name. The native
+  `tdm_tick_schema / get_config / set_config` take the web app's names too.
+- Tick heatmap: `setHeatmapPriceScale({ byPrice: true })` is now public. It groups rows from the
+  price level.
+- Axis drag zooms that axis on the candle chart, with the same feel as the tick chart.
+- Tick heatmap `pushTrade` / `pushTradesFlat` typings: the side is 0 = buy, 1 = sell.
+- Native desktop SDK (C and C++): feed the tick heatmap with your own data —
+  `tdm_tick_push_book`, `tdm_tick_push_trade`, `tdm_tick_push_trades`, `tdm_tick_push_bbo`,
+  `tdm_tick_set_heatmap_price_scale` — and forward the mouse: `tdm_mouse_*` for candles,
+  `tdm_tick_mouse_*` and `tdm_tick_wheel` for the tick chart, each with a cursor query. Axis drags
+  zoom, plot drags pan, the wheel zooms and a double-click resets the area under it, as on the web.
+- Tick heatmap right-click: `addChartListener('contextmenu', cb)` gives the zone, price, time and the
+  drawing under the pointer so you can open your own menu. Native: `tdm_tick_context_menu`.
+- Tick heatmap indicators: `listTickIndicators()`, `getTickIndicatorSchema(id)`,
+  `getTickIndicatorSettings(id)`, `setTickIndicatorSettings(id, partial)`, `resetTickIndicator(id)`,
+  `setTickIndicatorEnabled(id, on)`.
+- Tick heatmap drawings: the candle chart's drawing calls (`listDrawingTools`, `startDrawing`,
+  `createDrawing`, `listDrawings`, `setDrawingProps`, `removeDrawing`, `exportDrawingsJson`, …) and
+  mouse placement, Esc and Delete. Native: `tdm_tick_draw_*`, `tdm_tick_key_escape`,
+  `tdm_tick_key_delete`. Breaking for the native SDK: `tdm_tick_mouse_down` / `_move` take `mods`, and
+  `tdm_tick_mouse_up` takes the release point and returns result bits.
+- C++: `tdm_tick.hpp`, a header-only wrapper for the tick heatmap.
+
+---
+
 ## 2.5.10 — 2026-12-11
 
 - LICENSE revision 3 of 11 December 2026, answering what buyers asked before signing: a
