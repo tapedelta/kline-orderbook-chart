@@ -7,6 +7,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 2.5.11 — 2026-12-13
+
 - TPO chart and TPO profile: value area and point of control refined.
 - Footprint imbalances refined. New setting: `footprintSetStackedImbalanceZeroMinPct(pct)`, also
   `si_zero_min_pct` in `setFootprintSettings` (default 10).
