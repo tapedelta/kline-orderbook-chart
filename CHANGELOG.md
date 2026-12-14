@@ -7,6 +7,109 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 2.5.12 — 2026-12-14
+- Documentation: the step-by-step guides, the API reference and the example sources are in your account
+  (tapedelta.io/account → Docs) for your plan; the public docs give an overview of each feature. Type
+  comments in the package are one line each.
+- Drawing tool settings: the settings every drawing of a tool shares (Fib and Fib Extension levels and
+  labels, Anchored VWAP, Fixed Range Volume Profile, long / short position, chart patterns, Elliott
+  detection) are public — `getDrawingToolSettingsSchema(type)`, `getDrawingToolSettings(type)`,
+  `setDrawingToolSettings(type, patch)`, `resetDrawingToolSettings(type)`. `listDrawingTools()` names each
+  tool's group in `settings`; `saveChartState` saves them as `drawingToolSettings`. New row type `colors`.
+- Text note: `labelPosition` prop.
+- Tick heatmap indicators: `listTickIndicators()` returns the whole indicator list (24), now including
+  Liquidations, Options Levels, GEX Confluence, Anchored VWAP, Cross BBO, Trades & Orders and Break-even, each
+  with its settings schema, values, on/off and reset. Each row says which data it needs (`needs`).
+- Tick heatmap indicator data: `setAvwapLines` is new; `pushLiquidations`, `setOptionsGex*`,
+  `setTickIcebergLevels`, `pushTickIcebergTracks`, `pushSwMbo` / `setSwMboLive`, `setCrossBboSlot` /
+  `pushCrossBbo`, `setBreakevenScopes`, `setTradeOverlay` and their clear calls are documented and typed.
+- Tick heatmap drawings: `addDrawingListener`, `getDrawingType`, `getDrawingLocked`, `getDrawingHidden`,
+  `cloneDrawing`, `bringDrawingToFront` / `sendDrawingToBack` / `bringDrawingForward` /
+  `sendDrawingBackward`, `exportDrawingById` and the tool settings calls.
+- Native SDK: the candle chart's drawing calls in C — `tdm_draw_catalog`, `tdm_draw_props_schema`,
+  `tdm_draw_create`, `tdm_draw_list`, `tdm_draw_get`, `tdm_draw_by_uid`, `tdm_draw_set_props`,
+  `tdm_draw_set_points`, `tdm_draw_set_meta`, `tdm_draw_remove`, `tdm_draw_select`, `tdm_draw_reorder`,
+  `tdm_draw_clone`, `tdm_draw_signature` — and `tdm_draw_tool_settings_*` / `tdm_tick_draw_tool_settings_*`.
+- Native SDK, tick heatmap drawings: `tdm_tick_draw_props` (a drawing's current prop values),
+  `tdm_tick_draw_reorder`, `tdm_tick_draw_clone`; C++ `drawingProps`, `reorderDrawing`, `cloneDrawing`.
+- Drawing sync scope 3: the charts that share one link colour.
+- Chart overlays: `listChartOverlays()`, `setChartOverlayEnabled(id, on)`, `isChartOverlayEnabled(id)`,
+  `getChartOverlaySettings(id)`, `setChartOverlaySettings(id, patch)` — the full settings of the orderbook
+  heatmap, liquidation heatmap, Open Interest, Volume, DOM Tape, the five options overlays (GEX levels, GEX
+  heatmap, gamma profile, expected move, charm heatmap) and the MBO DOM. Each row says which data it needs.
+- Options on the candle chart: gamma profile, expected move, charm heatmap and GEX bursts are documented and
+  typed (`setOptionsGammaProfileData`, `setOptionsExpectedMoveData`, `pushOptionsCharmHeatmapColumn`,
+  `setOptionsCharmHeatmapForecast`, `setOptionsGexBursts`, their enable / clear calls).
+- Order book on the candle chart: DOM Tape (`pushBookDomTape`, `pushTradeDomTape`, `pushTradesFlatDomTape`,
+  `pushLiqDomTape`), MBO DOM (`setMboDomOrders`, `mboDomPriceWindow`, `mboDomMaxBlocks`, `setMboDomStatus`),
+  iceberg (`setIcebergLevels`, `setIcebergFilter`) and MBO trackers (`setMboIceTracks`, `setMboStopRuns`,
+  `setMboSweeps`) are documented and typed.
+- Built-in indicator params carry `enabledWhen` for rows that depend on another setting.
+- Chart settings: `getChartSettingsSchema()`, `getChartSettings()`, `setChartSettings(partial)`,
+  `resetChartSettings()`, `applyChartSettingsPreset(id)` — every display setting of the chart (candles,
+  themes, background, text, crosshair, zoom, price) with `enabled_when` gates, candle / theme / background
+  presets and `device_keys`.
+- Lock view is per chart: `setLockView(on)` / `getLockView()` on the chart and on the tick heatmap. Setting
+  it on one chart no longer changes the others on the page. It is the same value as the `lock_view` chart
+  setting.
+- DOM ladder: market-by-order queue (`setMboBlocks`, `setMboLive`, `setShowMboQueue`, `clearMbo`,
+  `setOwnQueue`), icebergs (`setIcebergLevels`, `setIcebergFilter`, `setShowIceberg`), the row readout
+  (`rowInfo`, `rowInfoAt`, `onRowInfo`, the `ROW_INFO` field map), `columnAt`, `orderAt`, `viewRange`,
+  `isViewLocked`, `getMomentum`, column scroll (`getColumnScroll`, `scrollColumnsBy`, `resetColumnScroll`),
+  `setProfileBaseTick`, `setThemePalette` and `captureFrame`. `onRowInfo` now fires on the main-thread
+  renderer too, and delivers the current readout when a callback is set.
+- Orderbook: `bookLayout()` — where the levels and the read strip sit, for your own overlays.
+- Options GEX heatmap view: `setLogScale(on)`. The three options views expose their drawing tools on
+  `view.drawing`; `VIEW_DRAWING_TOOLS` lists the tool ids.
+- Tick heatmap: view window (`getViewWindow`, `setViewWindow`, `anchorViewRight`, `isFollowLive`,
+  `isAutoScaleY`, `timeAtX`), panes (`paneRects`, `paneLayoutSig`, `paneHeightFrac`, `setPaneHeightFrac`,
+  `setCvdHeightFrac`, `setDomPaneTitles`), crosshair linking with a candle chart, quick trade, order-flow
+  alerts (`setOnOrderflowEvent`), `setPostRenderCallback`, `pushBbo`, `markBookGap`, `resetCvdNow`, gauges,
+  the side volume profile (`setVolumeProfile`, `volumeProfileStatus`), `setHeatmapBreakpoint`,
+  `setScaleDamp`, `setShowHoverTooltip`, `setLargePrint`, `setBackgroundColor`, `setWheelMode`,
+  `setZoomStep`, `avwapLineAt`, `setTickIcebergFilter`, `tickIcebergTrackCount` and `captureFrame`.
+- Built-in indicator data: each type in `listBuiltinIndicatorTypes()` lists the data it reads in `feeds`;
+  `setBuiltinIndicatorData(target, key, a, b)` feeds a copy or every copy of a type (Liquidation Bubbles,
+  Liquidation Magnets, Volume Bubble Ultimate, …).
+- `setTakerBuyVolume(takerBuy, total)`: one call feeds every indicator and copy that reads the per-bar
+  taker-buy split (CVD, VPIN, VRVP, TPO, Auction Market, Volume Bubble, AMT Flow, Volume Heatmap,
+  Orderflow Pro, Volume / Delta Profile, CME Delta).
+- Data for catalog indicators that read more than candles: `setLiveSignalsData`, `clearLiveSignals`,
+  `setLiveSignalsLoading`, `setQscSmtSeries`, `clearQscSmtSeries`, `setRsiMtfConfig`, `setRsiMtfSlotData`,
+  `setRsiMtfSeries`, `setAggLiqSignals`, `pushAggLiqSignal`.
+- Chart data: `appendRealTimestamp` / `prependKlinesWithReal` (range, volume and tick bars),
+  `updateLastHeatmapColumn`, `getHeatmapSnapshot`.
+- Tick heatmap text: `setTickSettings` takes the candle chart's text keys (`font_axis`, `font_general`,
+  `axis_label_color`, `price_tag_text_color`, `crosshair_label_text_color`). Larger axis sizes now take
+  effect; a colour of `'auto'` follows the theme again.
+- Economic calendar overlay (`economic_events`): settings through `setChartOverlaySettings`, events through
+  `setEconomicEventsData` / `clearEconomicEvents`; flag images with `nextImageId` / `registerImage` / `unregisterImage`.
+- Liquidation heatmap: each leverage tier per side (`levHighLong` … `levLowShort`) and each table column
+  (`colDist` … `colRank`) is a setting; `getChartOverlayReadout('liq_heatmap')` returns the legend scale;
+  `clearLiqHeatmapOiData`.
+- Footprint presets: `getFootprintPresets()` / `applyFootprintPreset(id)`.
+- Volume Profile / Delta Profile: `getBuiltinIndicatorReadout(id)` returns every profile a copy draws (POC,
+  value area, VWAP, totals, rows, developing levels); a custom range through `setBuiltinIndicatorState`;
+  `getVolumeProfileAt(x)` / `mergeVolumeProfile(id, x, action)`; merges and the custom range save with the
+  chart state.
+- CME Volume Delta: documented; `getBuiltinIndicatorValues` (delta, CVD, buy, sell), a read-out of the session
+  (now / next / trend), `setCmeDeltaLabels` with `CME_DELTA_LABEL_KEYS`, templates, and `setTakerBuyVolume`
+  now reaches it when it is the only order-flow indicator on the chart.
+- `listBuiltinIndicatorTypes()` rows say `readout: true` for types with a read-out.
+- `setBuiltinIndicatorVisible(id, visible)` / `isBuiltinIndicatorVisible(id)`: hide one copy without removing it;
+  its pane folds away and comes back at the same height; saved as `enabled` in the chart state.
+- `movePane(key, -1 | 1)`.
+- More settings in `setBuiltinIndicatorParams`: Smart Ranges (text size, order blocks shown, mitigation, FVG theme
+  and mitigation, statistics type and position), Scalp Signals (profile, text size), Aggregated Liquidations
+  (value mode), Large Trades (bubble style and size, colour scheme, unit, border width), MBO trackers (minimum
+  size), Iceberg (text size).
+- DOM Tape reads you compute: `setDomTapeWalls`, `setDomTapeGaps`, `setDomTapeCom`, `setDomTapeMicro`;
+  `clearLiqDomTape`; `onDomTapeWidthResized(cb)`.
+- Options: `onOptionsGexExpiryClick(cb)`, `pinOptionsExpectedMoveAnchor()`.
+- Ctrl + right-drag zoom: `setRightDragZoom(on)` / `getRightDragZoom()`. The gesture now behaves the same in
+  the browser and in the native SDK (`tdm_mouse_right_down`, `tdm_mouse_right_up`, `TDM_MOUSE_ZOOM`,
+  `tdm_set_right_drag_zoom`, `tdm_set_lock_view`).
+
 ## 2.5.11 — 2026-12-13
 
 - TPO chart and TPO profile: value area and point of control refined.

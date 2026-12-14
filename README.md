@@ -9,8 +9,7 @@
 </p>
 
 <p align="center">
-  <a href="https://tapedelta.io/docs/charting-library/getting-started"><strong>Documentation</strong></a> ·
-  <a href="https://tapedelta.io/docs/charting-library/api-reference">API reference</a> ·
+  <a href="https://tapedelta.io/docs/charting-library/introduction"><strong>Documentation</strong></a> ·
   <a href="https://tapedelta.io/examples">Live demos</a> ·
   <a href="https://tapedelta.io/pricing">Pricing</a> ·
   <a href="https://tapedelta.io/releases">Release notes</a> ·
@@ -31,65 +30,7 @@
 npm install kline-orderbook-chart
 ```
 
-With **Vite**, exclude the package from dependency pre-bundling so the dev server serves its engine file:
-
-```javascript
-// vite.config.js
-export default { optimizeDeps: { exclude: ['kline-orderbook-chart'] } }
-```
-
-Other bundlers and SSR frameworks: see [Getting Started → Bundlers](https://tapedelta.io/docs/charting-library/getting-started#bundlers).
-
-## Quick start
-
-<!-- facts:quickstart -->
-```html
-<div style="width: 100%; height: 600px">
-  <canvas id="chart" style="width: 100%; height: 100%; display: block"></canvas>
-</div>
-```
-
-```javascript
-import { createChartBridge, prefetchEngine } from 'kline-orderbook-chart'
-
-prefetchEngine() // optional: start downloading the engine early
-
-async function mountChart() {
-  const canvas = document.getElementById('chart')
-  const chart = await createChartBridge(canvas, { licenseKey: 'YOUR_LICENSE_KEY' })
-
-  const res = await fetch('https://api.binance.com/api/v3/klines?symbol=BTCUSDT&interval=1h&limit=1000')
-  const rows = await res.json()
-
-  chart.setCandleInterval(3600)                // seconds per candle
-  chart.setPrecision(2)                        // price decimals
-  chart.setKlines(
-    rows.map(r => r[0] / 1000),                // Unix seconds
-    rows.map(r => +r[1]), rows.map(r => +r[2]),
-    rows.map(r => +r[3]), rows.map(r => +r[4]),
-    rows.map(r => +r[5]),
-  )
-  chart.enableVolume()
-  chart.start()
-  new ResizeObserver(() => chart.resize()).observe(canvas.parentElement)
-
-  // Live: update the forming bar; append a new bar when its time starts
-  let lastBar = rows[rows.length - 1][0] / 1000
-  const ws = new WebSocket('wss://stream.binance.com:9443/ws/btcusdt@kline_1h')
-  ws.onmessage = (e) => {
-    const k = JSON.parse(e.data).k
-    const t = k.t / 1000
-    if (t > lastBar) { chart.appendKline(t, +k.o, +k.h, +k.l, +k.c, +k.v); lastBar = t }
-    else chart.updateLastKline(t, +k.o, +k.h, +k.l, +k.c, +k.v)
-  }
-  return chart
-}
-
-mountChart()
-```
-<!-- /facts:quickstart -->
-
-`updateLastKline` changes the forming bar and `appendKline` adds a new one. Call `chart.destroy()` when the component unmounts.
+Bundler and framework setup, the API and examples are in the [plan docs](#documentation).
 
 ## License keys
 
@@ -134,113 +75,37 @@ The terminal's own chrome — toolbars, menus, settings dialogs and some overlay
 
 Everything about the **library** — docs, demos, pricing, release notes, account — lives on [tapedelta.io](https://tapedelta.io).
 
-## Orderbook heatmap
+## What you can build
 
-The depth matrix is row-major `[rows × cols]`: price rows from `yStart` upward, time columns from `xStart`.
+- **Orderbook heatmap**: resting size by price over time behind the candles, from depth snapshots you supply.
+- **Footprint**: bid × ask, delta and volume per price inside each bar, with stacked imbalances and ready-made styles.
+- **TPO chart**: market profile sessions with POC, value area and levels.
+- **Tick heatmap** (Enterprise): the order book as a heatmap over time, trades as bubbles.
+- **Drawings**: the full drawing toolbar, saved and restored with the chart.
+- **Frameworks**: React, Vue, Svelte or plain JavaScript; the package ships its TypeScript declarations.
 
-```javascript
-const matrix = new Float32Array(rows * cols)
-// matrix[r * cols + c] = resting size at price yStart + r * yStep, time xStart + c * xStep
-chart.setHeatmap(matrix, rows, cols, xStart, xStep, yStart, yStep)
+## Documentation
 
-// each new snapshot: one value per price row
-chart.appendHeatmapColumn(column, snapshotTs, yStart, yStep)
-```
-
-## Footprint
-
-```javascript
-chart.setFootprintTickSize(10)
-chart.footprintEnsureLen(candleCount)
-// 5 numbers per trade: [barIndex, price, qty, isBuyerMaker (0|1), tsSec]
-chart.footprintAddTradeBatch(new Float64Array(flatTrades))
-chart.setChartType(1)        // 0 candles, 1 footprint, 2 Renko, 3 TPO
-```
-
-## TPO chart
-
-```javascript
-chart.setChartType('tpo')
-chart.setTpoChartSettings({ levels: { poc: { show: true, extend: 'until_touched' } } })
-const s = chart.getTpoChartSession(chart.getTpoChartSessionAt(x))   // { poc, vah, val, high, low, volume, delta, … }
-```
-
-## Tick heatmap
-
-The order book as a heatmap over time, trades as bubbles (Enterprise). [Guide](https://tapedelta.io/docs/charting-library/tick-heatmap)
-
-```javascript
-import { createTickBridge } from 'kline-orderbook-chart'
-
-const tick = await createTickBridge(canvas, { licenseKey, tickSize: 0.1, pricePrecision: 1 })
-tick.setHeatmapPriceScale({ byPrice: true })
-tick.start()
-tick.pushBook(tsMs, bidsFlat, asksFlat, mid)     // each book snapshot
-tick.pushTrade(tsMs, price, qty, side)           // side 0 = buy, 1 = sell
-tick.setTickSettings({ tk_palette: '9' })        // every panel setting, see getTickSettingsSchema()
-```
-
-## Drawings
-
-```javascript
-chart.startDrawing('fib')                          // user places it
-const json = chart.exportDrawingsJson()            // save
-chart.importDrawingsJson(json)                     // restore
-chart.onDrawingComplete(() => save(chart.exportDrawingsJson()))
-```
-
-## React
-
-```jsx
-import { useEffect, useRef } from 'react'
-import { createChartBridge } from 'kline-orderbook-chart'
-
-export function Chart({ licenseKey, candles }) {
-  const canvasRef = useRef(null)
-  const chartRef = useRef(null)
-
-  useEffect(() => {
-    let cancelled = false
-    createChartBridge(canvasRef.current, { licenseKey }).then((chart) => {
-      if (cancelled) { chart.destroy(); return }
-      chartRef.current = chart
-      chart.start()
-    })
-    return () => { cancelled = true; chartRef.current?.destroy(); chartRef.current = null }
-  }, [licenseKey])
-
-  useEffect(() => {
-    const chart = chartRef.current
-    if (chart && candles) chart.setKlines(candles.t, candles.o, candles.h, candles.l, candles.c, candles.v)
-  }, [candles])
-
-  return <canvas ref={canvasRef} style={{ width: '100%', height: '100%', display: 'block' }} />
-}
-```
-
-Vue, Svelte and resize handling: [framework integration](https://tapedelta.io/docs/charting-library/react-integration).
-
-## TypeScript
-
-The package ships `index.d.ts`. The methods declared there are the supported API, and the [API reference](https://tapedelta.io/docs/charting-library/api-reference) is generated from it. Other members visible on the runtime objects are internal.
+- **Overview** of every feature and the plan it needs: [tapedelta.io/docs](https://tapedelta.io/docs/charting-library/introduction).
+- **Step-by-step guides**, with the API reference, every option and examples, are part of your plan: sign in to [your account](https://tapedelta.io/account?tab=docs). Each plan includes the guides of its features and of the plans below it.
 
 ## Performance
 
 <!-- facts:performance -->
-Measured on Apple M4 in Chrome 158 with the GPU on, version 2.5.11. Times are CPU time per operation, the median of three fresh browser sessions; the GPU draws in parallel. A 60 Hz display allows 16.7 ms per frame.
+Measured on Apple M4 in Chrome 158 with the GPU on, version 2.5.12. Times are CPU time per operation, the median of three fresh browser sessions; the GPU draws in parallel. A 60 Hz display allows 16.7 ms per frame.
 
 | Measurement | Median | p95 |
 |---|---|---|
 | Download, engine and JavaScript (gzip / brotli) | 2.6 MB / 1.9 MB | — |
-| Engine start: download from a local server and compile | 96 ms | — |
-| First load of 50,000 bars, through the first frame | 20 ms | — |
-| Frame, 100,000 bars loaded, default view | 0.2 ms | 0.3 ms |
-| Frame with volume, RSI and EMA Structure | 0.1 ms | 0.2 ms |
-| Pan frame | 0.2 ms | 0.9 ms |
-| Crosshair frame | < 0.1 ms | 0.2 ms |
-| Live candle update and frame | 0.1 ms | 0.2 ms |
-| Heatmap column (400 price rows) and frame | 0.1 ms | 0.2 ms |
-| Frame with all 100,000 bars on screen (zoomed fully out) | 35 ms | 51 ms |
+| Engine start: download from a local server and compile | 114 ms | — |
+| First load of 50,000 bars, through the first frame | 23 ms | — |
+| Frame, 100,000 bars loaded, default view | 0.2 ms | 0.6 ms |
+| Frame with volume, RSI and EMA Structure | 0.1 ms | 0.4 ms |
+| Pan frame | 0.2 ms | 0.6 ms |
+| Crosshair frame | < 0.1 ms | 0.3 ms |
+| Live candle update and frame | 0.2 ms | 0.4 ms |
+| Heatmap column (400 price rows) and frame | 0.2 ms | 0.4 ms |
+| Frame with all 100,000 bars on screen (zoomed fully out) | 45 ms | 96 ms |
 <!-- /facts:performance -->
 
 ## Browser support
