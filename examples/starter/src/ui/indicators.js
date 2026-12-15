@@ -6,6 +6,10 @@ import { clear, h, modal } from './dom.js'
 const title = s => String(s || '').replace(/[_.]/g, ' ').replace(/\b\w/g, c => c.toUpperCase())
 
 /** The indicator catalog, grouped, with add / remove per type. */
+/**
+ * @param {import('kline-orderbook-chart').ChartEngine} chart
+ * @param {{ onChange?: () => void }} [options]
+ */
 export function openIndicatorCatalog(chart, { onChange } = {}) {
   const types = chart.listBuiltinIndicatorTypes()
   const groups = new Map()
@@ -70,6 +74,11 @@ export function openIndicatorCatalog(chart, { onChange } = {}) {
 /**
  * Settings of one indicator copy. Every row comes from the type's `params` schema:
  * `bool` → checkbox, `int` / `float` → number, `color` → colour input, `enum` → select.
+ */
+/**
+ * @param {import('kline-orderbook-chart').ChartEngine} chart
+ * @param {string} instanceId
+ * @param {{ onChange?: () => void }} [options]
  */
 export function openIndicatorSettings(chart, instanceId, { onChange } = {}) {
   const live = chart.listBuiltinIndicators().find(i => i.id === instanceId)

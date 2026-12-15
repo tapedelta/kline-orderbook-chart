@@ -1,5 +1,6 @@
 // Resolution strings of the chart's datafeed contract: '1' = 1 minute, '15S', '4h', '1D', '1W', '1M'.
 
+/** @type {Record<string, number>} */
 const UNIT = { S: 1, s: 1, h: 3600, H: 3600, D: 86400, d: 86400, W: 604800, w: 604800 }
 
 /** Bar length in seconds. Calendar months count as 30 days (used for paging only). */

@@ -1,7 +1,7 @@
 // The toolbar: symbol, timeframes, chart type, indicators, theme and the drawing tools.
 // Every control is one call into the chart — nothing here keeps a second copy of the state.
 import { h, menu, popover } from './dom.js'
-import { resolutionLabel } from '../datafeed.js'
+import { resolutionLabel } from '../feed.js'
 import { openIndicatorCatalog } from './indicators.js'
 import { openSymbolSearch } from './symbolSearch.js'
 
@@ -42,7 +42,8 @@ export function createToolbar(host, { chart, controller, panel, store }) {
   }
   const moreTf = h('button.kc-tf-b.kc-tf-more', { type: 'button', title: 'More timeframes' }, '⋯')
   moreTf.onclick = () => {
-    const all = controller.getConfiguration()?.supported_resolutions || QUICK
+    const cfg = controller.getConfiguration()
+    const all = cfg?.supportedResolutions || cfg?.supported_resolutions || QUICK
     popover(moreTf, close => menu(all.map(r => ({
       label: resolutionLabel(r),
       active: r === controller.getResolution(),

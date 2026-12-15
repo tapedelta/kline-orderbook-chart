@@ -138,6 +138,12 @@ export function createSampleDatafeed() {
     },
 
     getServerTime(cb) { cb(Math.floor(Date.now() / 1000)) },
+
+    /** Closes every stream; the chart cell calls it on teardown. */
+    destroy() {
+      for (const ws of sockets.values()) ws.close()
+      sockets.clear()
+    },
   }
 }
 

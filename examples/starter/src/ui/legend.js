@@ -2,6 +2,11 @@
 // The chart can draw its own legend; this one shows how to build it in your markup instead.
 import { clear, h } from './dom.js'
 
+/**
+ * @param {import('kline-orderbook-chart').ChartEngine} chart
+ * @param {HTMLElement} host
+ * @param {{ onIndicatorClick?: (i: any) => void, onIndicatorRemove?: (i: any) => void }} [handlers]
+ */
 export function createLegend(chart, host, { onIndicatorClick, onIndicatorRemove } = {}) {
   const meta = h('span.kc-leg-meta')
   const ohlc = h('span.kc-leg-ohlc')
@@ -25,13 +30,16 @@ export function createLegend(chart, host, { onIndicatorClick, onIndicatorRemove 
     )
     for (const i of d.indicators || []) {
       const values = (i.values || []).map(v => v.text).filter(Boolean).join('  ')
-      inds.append(h('span.kc-leg-i', { title: 'Click to edit · right-click to remove' },
+      inds.append(h('span.kc-leg-i', null,
         h('button.kc-leg-name', {
           type: 'button',
+          title: 'Settings',
           onclick: () => onIndicatorClick?.(i),
           oncontextmenu: (e) => { e.preventDefault(); onIndicatorRemove?.(i) },
         }, i.name),
-        values && h('span.kc-leg-v', null, values)))
+        values && h('span.kc-leg-v', null, values),
+        // A visible remove button: touch screens have no right-click.
+        h('button.kc-leg-x', { type: 'button', title: 'Remove', 'aria-label': `Remove ${i.name}`, onclick: () => onIndicatorRemove?.(i) }, '✕')))
     }
   })
 

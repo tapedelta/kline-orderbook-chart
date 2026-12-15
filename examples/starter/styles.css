@@ -59,10 +59,25 @@ button, input, select { font: inherit; color: inherit; }
 .kc-brand-s { color: var(--kc-mute); font-weight: 400; }
 .kc-grow { flex: 1; }
 
-.kc-main { flex: 1; min-height: 0; display: grid; grid-template-columns: 232px minmax(0, 1fr); }
-@media (max-width: 860px) { .kc-main { grid-template-columns: minmax(0, 1fr); } .kc-side { display: none; } }
-
+.kc-main { position: relative; flex: 1; min-height: 0; display: grid; grid-template-columns: 232px minmax(0, 1fr); }
 .kc-side { border-right: 1px solid var(--kc-line); background: var(--kc-panel); overflow-y: auto; }
+.kc-btn.kc-side-btn { display: none; }
+
+/* Narrow screens: the watchlist becomes a drawer over the charts, opened from the app bar. */
+@media (max-width: 860px) {
+  .kc-main { grid-template-columns: minmax(0, 1fr); }
+  .kc-side { position: absolute; inset: 0 auto 0 0; z-index: 40; width: min(300px, 86vw); display: none; }
+  .kc-side-open .kc-side { display: block; }
+  .kc-btn.kc-side-btn { display: inline-flex; }
+}
+
+.kc-notice {
+  padding: 6px 12px;
+  border-bottom: 1px solid var(--kc-line);
+  background: rgba(212, 166, 10, 0.1);
+  color: var(--kc-text);
+  font-size: 12px;
+}
 
 .kc-grid {
   display: grid;
@@ -94,8 +109,27 @@ button, input, select { font: inherit; color: inherit; }
 .kc-panel.kc-focus { outline: 1px solid rgba(212, 166, 10, 0.5); outline-offset: -1px; }
 .kc-panel-top { border-bottom: 1px solid var(--kc-line); background: var(--kc-panel); }
 .kc-stage { position: relative; min-height: 0; }
-.kc-canvas { display: block; width: 100%; height: 100%; }
+/* The chart handles pan, pinch and long-press itself; the page must not scroll under it. */
+.kc-canvas { display: block; width: 100%; height: 100%; touch-action: none; -webkit-touch-callout: none; user-select: none; }
 .kc-fatal { padding: 24px; color: var(--kc-dn); font-family: var(--kc-mono); }
+
+.kc-status {
+  position: absolute;
+  left: 50%;
+  top: 40%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100% - 32px);
+  padding: 10px 12px;
+  border: 1px solid var(--kc-line);
+  border-radius: 2px;
+  background: var(--kc-panel);
+  font-size: 12px;
+}
+.kc-status[hidden] { display: none; }
+.kc-status-t { min-width: 0; }
 
 /* ── Controls ──────────────────────────────────────────────────────────── */
 
@@ -119,6 +153,8 @@ button, input, select { font: inherit; color: inherit; }
 .kc-btn.kc-on, .kc-btn:focus-visible { border-color: var(--kc-accent); color: var(--kc-accent); outline: none; }
 .kc-btn.kc-ghost { border-color: transparent; color: var(--kc-dim); }
 .kc-btn.kc-ghost:hover { color: var(--kc-text); background: var(--kc-hover); }
+.kc-btn.kc-danger { border-color: rgba(246, 70, 93, 0.35); color: var(--kc-dn); background: rgba(246, 70, 93, 0.08); }
+.kc-text { margin: 0; color: var(--kc-dim); line-height: 1.5; }
 .kc-sym { font-family: var(--kc-mono); font-weight: 600; }
 
 .kc-toolbar { display: flex; align-items: center; gap: 6px; padding: 6px 8px; flex-wrap: wrap; }
@@ -174,6 +210,8 @@ button, input, select { font: inherit; color: inherit; }
 .kc-leg-i { display: inline-flex; gap: 6px; align-items: baseline; }
 .kc-leg-name { border: 0; background: none; padding: 0; color: var(--kc-accent); cursor: default; }
 .kc-leg-v { color: var(--kc-dim); }
+.kc-leg-x { border: 0; background: none; padding: 0 2px; color: var(--kc-mute); font-size: 10px; cursor: default; }
+.kc-leg-x:hover { color: var(--kc-dn); }
 
 /* ── Popover + menu ────────────────────────────────────────────────────── */
 
@@ -329,9 +367,26 @@ button, input, select { font: inherit; color: inherit; }
   font-size: 11.5px;
 }
 .kc-wl-row:hover { background: var(--kc-hover); }
-.kc-wl-row.kc-cur { box-shadow: inset 2px 0 0 var(--kc-accent); }
+.kc-wl-row { border-left: 2px solid transparent; }
+.kc-wl-row.kc-cur { border-left-color: var(--kc-accent); }
 .kc-wl-s { border: 0; background: none; padding: 0; text-align: left; font: inherit; font-weight: 600; cursor: default; }
 .kc-wl-p { color: var(--kc-text); }
 .kc-wl-c { min-width: 54px; text-align: right; }
 .kc-wl-x { border: 0; background: none; color: var(--kc-mute); cursor: default; }
-.kc-wl-row:not(:hover) .kc-wl-x { visibility: hidden; }
+.kc-wl-empty { padding: 12px 10px; color: var(--kc-mute); font-size: 12px; }
+/* Hover-revealed only where every pointer can hover; touch screens always show it. */
+@media (any-hover: hover) and (not (any-pointer: coarse)) {
+  .kc-wl-row:not(:hover) .kc-wl-x { visibility: hidden; }
+}
+
+/* ── Touch ─────────────────────────────────────────────────────────────── */
+
+/* `any-pointer` also catches touchscreen laptops, whose primary pointer is a trackpad. */
+@media (any-pointer: coarse) {
+  .kc-btn, .kc-in { height: 36px; }
+  .kc-tf-b { height: 34px; min-width: 40px; }
+  .kc-item, .kc-search-row, .kc-ind-row { min-height: 40px; }
+  .kc-wl-row { min-height: 42px; }
+  .kc-wl-x, .kc-leg-x { min-width: 32px; min-height: 32px; }
+  .kc-x { width: 40px; height: 40px; }
+}

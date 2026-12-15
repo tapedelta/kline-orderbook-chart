@@ -6,6 +6,7 @@ export function openSymbolSearch(controller, { current, recent = [], onPick }) {
   let rows = []
   let active = 0
   let seq = 0
+  let failure = ''
 
   const list = h('div.kc-search-list')
   const input = h('input.kc-search-in', {
@@ -40,13 +41,14 @@ export function openSymbolSearch(controller, { current, recent = [], onPick }) {
   function paint() {
     clear(list)
     if (!rows.length) {
-      list.append(h('div.kc-search-empty', null, 'No match'))
+      list.append(h('div.kc-search-empty', null, failure || 'No match'))
       return
     }
     rows.forEach((r, i) => list.append(h('button.kc-search-row', {
       type: 'button',
       class: [i === active && 'kc-active', r.symbol === current && 'kc-cur'].filter(Boolean).join(' '),
-      onmouseenter: () => { active = i; paint() },
+      // Mouse only: a tap's emulated hover would repaint the row under the finger before the click.
+      onpointerenter: (e) => { if (e.pointerType === 'mouse' && active !== i) { active = i; paint() } },
       onclick: () => pick(r),
     },
     h('span.kc-search-s', null, r.symbol),
@@ -67,11 +69,12 @@ export function openSymbolSearch(controller, { current, recent = [], onPick }) {
     try {
       const found = await controller.searchSymbols(q)
       if (mine !== seq) return
+      failure = ''
       rows = found.map(r => ({ symbol: r.symbol || r.full_name, description: r.description, exchange: r.exchange }))
     } catch (e) {
       if (mine !== seq) return
+      failure = `Search failed: ${e.message}`
       rows = []
-      list.append(h('div.kc-search-empty', null, `Search failed: ${e.message}`))
     }
     active = 0
     paint()

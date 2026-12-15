@@ -16,6 +16,21 @@ const crossedBar = (resolution, fromMs, toMs) => {
   try { return barOpen(fromMs / 1000, resolution) !== barOpen(toMs / 1000, resolution) } catch { return true }
 }
 
+/**
+ * @typedef {object} StreamHubOptions
+ * @property {string | (() => string)} url
+ * @property {(symbol: string, resolution: string) => string} [key]
+ * @property {(ws: WebSocket, symbol: string, resolution: string) => void} subscribe
+ * @property {(ws: WebSocket, symbol: string, resolution: string) => void} [unsubscribe]
+ * @property {(data: any) => { key: string, bar: object } | Array<{ key: string, bar: object }> | null} parse
+ * @property {{ message: string | (() => string), intervalMs: number } | null} [heartbeat]
+ * @property {any} [WebSocketImpl]
+ * @property {{ baseMs: number, maxMs: number }} [backoff]
+ * @property {number} [resetAfterMs]
+ * @property {(status: 'connecting' | 'open' | 'closed') => void} [onStatus]
+ */
+
+/** @param {StreamHubOptions} options */
 export function createStreamHub({
   url,
   key = (symbol, resolution) => `${symbol}:${resolution}`,
@@ -26,7 +41,7 @@ export function createStreamHub({
   WebSocketImpl = globalThis.WebSocket,
   backoff = { baseMs: 250, maxMs: 8000 },
   resetAfterMs = 5000,
-  onStatus = () => {},
+  onStatus = (_status) => {},
 }) {
   if (!WebSocketImpl) throw new Error('No WebSocket implementation; pass WebSocketImpl')
   const subs = new Map() // key → { symbol, resolution, listeners: Set<{ onBar, onReset }> }

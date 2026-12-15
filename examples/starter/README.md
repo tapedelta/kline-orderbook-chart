@@ -25,8 +25,9 @@ VITE_KLINE_LICENSE_KEY=your-key
 | You want | File |
 |---|---|
 | Boot, 1 / 2 / 4 grid, saved workspaces, keyboard | `src/main.js` |
-| One chart cell: engine, datafeed controller, teardown | `src/panel.js` |
-| Your data: history, realtime, instrument search | `src/datafeed.js` |
+| One chart cell: engine, datafeed controller, status message, teardown | `src/panel.js` |
+| Which data source the starter uses (sample or your backend) | `src/feed.js` |
+| The public sample datafeed (replace it) | `src/datafeed.js` |
 | Toolbar: instrument, timeframes, chart type, drawing tools | `src/ui/toolbar.js` |
 | Instrument search dialog | `src/ui/symbolSearch.js` |
 | Indicator catalog + settings built from each indicator's schema | `src/ui/indicators.js` |
@@ -34,7 +35,7 @@ VITE_KLINE_LICENSE_KEY=your-key
 | Watchlist with last price and change | `src/ui/watchlist.js` |
 | Right-click / long-press menu | `src/ui/contextMenu.js` |
 | Popover, menu, modal and element helpers | `src/ui/dom.js` |
-| What is remembered between launches | `src/store.js` |
+| What is remembered between launches (versioned, validated) | `src/store.js` |
 
 ## Three things worth copying
 
@@ -59,6 +60,41 @@ The engine resolves its own files relative to itself, and the side panels paint 
 loads the engine from its own folder. `vite.config.js` copies the package's `dist/` into
 `public/kline/` on dev start and into the build output, and excludes the package from dependency
 pre-bundling. Copy that plugin — it is the whole integration.
+
+## Your own backend
+
+The starter talks to `src/feed.js` only. With no setting it uses the public sample. To use your
+backend through the [datafeed adapters](../datafeeds):
+
+```bash
+cd ../datafeeds/server && npm install && npm start     # demo data on :8787; replace demoSource.mjs
+cd ../../starter && npm run dev:backend                 # VITE_DATAFEED_URL=http://localhost:8787
+```
+
+The starter imports `../datafeeds/src`, so copy that folder along with this one.
+
+## States the trader sees
+
+| Situation | What shows |
+|---|---|
+| Loading | The chart's own loading indicator |
+| History or symbol failed | A message over that chart with **Retry**; it says when the next automatic try is |
+| No bars for the symbol / timeframe | "No data for … at …" over that chart |
+| Data source unreachable at start | "Could not start the chart: …" instead of the grid |
+| Quotes failed | "Quotes unavailable; retrying" in the watchlist |
+| License refused, expired or in grace | One line under the app bar; the chart runs the free features |
+| Browser will not store (quota, private mode) | One line under the app bar; the session keeps working |
+
+## Phones, tablets and touch screens
+
+Below 860 px the watchlist is a drawer opened from the app bar. On any touch screen (including a
+touchscreen laptop) buttons and rows grow to finger size, remove buttons are always visible, and
+the chart's long-press opens the same menu as a right-click.
+
+## Type checking
+
+`npm run typecheck` checks `src/` against the package's typings (`jsconfig.json`, no build step,
+no TypeScript files). It catches a wrong method name or option before the browser does.
 
 ## Not included
 

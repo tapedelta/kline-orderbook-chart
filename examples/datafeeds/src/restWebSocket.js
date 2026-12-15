@@ -9,6 +9,10 @@
 import { createDatafeed } from './createDatafeed.js'
 import { createStreamHub } from './streamHub.js'
 
+/**
+ * @param {{ baseUrl: string, wsUrl?: string, resolutions?: string[], headers?: Record<string, string>,
+ *   maxBarsPerRequest?: number, WebSocketImpl?: any, onStatus?: (status: string) => void, resetAfterMs?: number }} options
+ */
 export function restWebSocketDatafeed({
   baseUrl,
   wsUrl,

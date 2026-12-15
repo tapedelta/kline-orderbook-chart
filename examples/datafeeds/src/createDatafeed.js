@@ -23,6 +23,22 @@ export function cleanBars(bars) {
   return [...byTime.values()].sort((a, b) => a.time - b.time)
 }
 
+/**
+ * @typedef {{ time: number, open: number, high: number, low: number, close: number, volume?: number, buyVolume?: number }} Bar
+ * @typedef {object} CreateDatafeedOptions
+ * @property {string[]} resolutions
+ * @property {(symbol: string) => Promise<object | null> | object | null} symbolInfo
+ * @property {(req: { symbol: string, info: object, resolution: string, from: number, to: number, limit: number, signal?: AbortSignal }) => Promise<Bar[]> | Bar[]} history
+ * @property {number} [maxBarsPerRequest]
+ * @property {number} [maxPagesPerRequest]
+ * @property {((symbol: string, resolution: string, onBar: (bar: Bar) => void, onReset?: () => void) => () => void) | null} [stream]
+ * @property {((query: string, exchange?: string, type?: string) => Promise<object[]>) | null} [search]
+ * @property {(() => Promise<number> | number) | null} [serverTime]
+ * @property {object[]} [exchanges]
+ * @property {object[]} [symbolTypes]
+ */
+
+/** @param {CreateDatafeedOptions} options */
 export function createDatafeed({
   resolutions,
   symbolInfo,
@@ -93,7 +109,10 @@ export function createDatafeed({
       streams.delete(uid)
     },
 
-    ...(serverTime ? { async getServerTime(cb) { cb(await serverTime()) } } : {}),
+    ...(serverTime ? {
+      /** @param {(time: number) => void} cb */
+      async getServerTime(cb) { const t = await serverTime(); cb?.(t); return t },
+    } : {}),
     ...(search ? { async searchSymbols(query, exchange, type, onResult) {
       const rows = await search(query, exchange, type)
       onResult?.(rows)

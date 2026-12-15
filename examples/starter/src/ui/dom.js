@@ -30,6 +30,9 @@ let openPopover = null
 /**
  * Anchored popover. `build(close)` returns the body.
  * Closes on an outside pointerdown, on Escape and on scroll.
+ * @param {HTMLElement} anchor
+ * @param {(close: () => void) => Node} build
+ * @param {{ align?: 'left' | 'right', width?: number }} [options]
  */
 export function popover(anchor, build, { align = 'left', width } = {}) {
   closePopover()

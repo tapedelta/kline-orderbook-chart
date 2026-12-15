@@ -1,12 +1,11 @@
 // Watchlist: your own symbols with last price and 24 h change, click to chart.
 // Quotes come from the same place as the bars — the chart is not a data source.
 import { clear, h } from './dom.js'
-import { tickers } from '../datafeed.js'
+import { tickers } from '../feed.js'
 
-const DEFAULTS = ['BTCUSDT', 'ETHUSDT', 'SOLUSDT', 'BNBUSDT', 'XRPUSDT']
-
-export function createWatchlist(host, { store, onPick }) {
-  let list = store.watchlist() || DEFAULTS.slice()
+export function createWatchlist(host, { store, onPick, defaults = [] }) {
+  let list = store.watchlist() || defaults.slice()
+  let failed = false
   let current = null
   let timer = null
   const rows = h('div.kc-wl-rows')
@@ -28,6 +27,8 @@ export function createWatchlist(host, { store, onPick }) {
 
   function paint() {
     clear(rows)
+    if (!list.length) rows.append(h('div.kc-wl-empty', null, 'Type a symbol above to add it.'))
+    if (failed) rows.append(h('div.kc-wl-empty', null, 'Quotes unavailable; retrying.'))
     for (const s of list) {
       const q = quotes.get(s)
       const up = (q?.changePct ?? 0) >= 0
@@ -36,17 +37,21 @@ export function createWatchlist(host, { store, onPick }) {
         h('span.kc-wl-p', null, q ? q.last.toString() : '—'),
         h('span.kc-wl-c', { class: up ? 'kc-up' : 'kc-dn' }, q ? `${up ? '+' : ''}${q.changePct.toFixed(2)}%` : ''),
         h('button.kc-wl-x', {
-          type: 'button', title: 'Remove',
+          type: 'button', title: 'Remove', 'aria-label': `Remove ${s}`,
           onclick: () => { list = list.filter(x => x !== s); store.setWatchlist(list); paint() },
         }, '✕')))
     }
   }
 
   async function refresh() {
+    // A quote failure must not break the chart; the list says so and the next tick retries.
     try {
       for (const q of await tickers(list)) quotes.set(q.symbol, q)
-      paint()
-    } catch { /* a quote failure must not break the chart */ }
+      failed = false
+    } catch {
+      failed = true
+    }
+    paint()
   }
 
   paint()

@@ -2,7 +2,7 @@
 // context menu. `destroy()` tears all of it down — a chart you drop without destroying it
 // keeps its engine memory and its listeners, so the grid always calls this.
 import { createChartBridge, createDatafeedController } from 'kline-orderbook-chart'
-import { createSampleDatafeed, resolutionLabel } from './datafeed.js'
+import { createFeed, resolutionLabel } from './feed.js'
 import { createLegend } from './ui/legend.js'
 import { createToolbar } from './ui/toolbar.js'
 import { wireContextMenu } from './ui/contextMenu.js'
@@ -10,17 +10,40 @@ import { openIndicatorSettings } from './ui/indicators.js'
 import { h } from './ui/dom.js'
 import { store } from './store.js'
 
+/**
+ * @typedef {object} ChartPanel
+ * @property {import('kline-orderbook-chart').ChartEngine} chart
+ * @property {import('kline-orderbook-chart').DatafeedController} controller
+ * @property {number} index
+ * @property {(symbol: string) => Promise<void>} setSymbol
+ * @property {(resolution: string) => Promise<void>} setResolution
+ * @property {(name: import('kline-orderbook-chart').ChartTypeName) => void} setChartType
+ * @property {(name: 'dark' | 'light') => void} setTheme
+ * @property {(price: number) => void} addAlert
+ * @property {() => { symbol: string | null, resolution: string | null, chart: object }} snapshot
+ * @property {() => void} save
+ * @property {() => void} focus
+ * @property {() => void} destroy
+ */
+
+/**
+ * @param {HTMLElement} host
+ * @param {{ index?: number, symbol: string, resolution?: string, chartState?: object | null,
+ *   licenseKey?: string | null, onFocus?: (p: ChartPanel) => void }} opts
+ * @returns {Promise<ChartPanel>}
+ */
 export async function createChartPanel(host, {
   index = 0,
-  symbol = 'BTCUSDT',
+  symbol,
   resolution = '60',
   chartState = null,
   licenseKey = null,
   onFocus,
-} = {}) {
+}) {
   const top = h('div.kc-panel-top')
   const canvas = h('canvas.kc-canvas')
-  const stage = h('div.kc-stage', null, canvas)
+  const status = h('div.kc-status', { hidden: true, role: 'status' })
+  const stage = h('div.kc-stage', null, canvas, status)
   const root = h('div.kc-panel', null, top, stage)
   host.append(root)
 
@@ -33,8 +56,18 @@ export async function createChartPanel(host, {
 
   const alerts = []
   let nextAlert = 1
+  let bars = 0
 
-  const datafeed = createSampleDatafeed()
+  /** The one message a cell shows over its chart: loading failed, no data, or nothing. */
+  function showStatus(text, action) {
+    status.replaceChildren()
+    status.hidden = !text
+    if (!text) return
+    status.append(h('span.kc-status-t', null, text))
+    if (action) status.append(h('button.kc-btn', { type: 'button', onclick: action.run }, action.label))
+  }
+
+  const datafeed = createFeed()
   const controller = createDatafeedController(chart, datafeed, {
     symbol,
     resolution,
@@ -46,7 +79,22 @@ export async function createChartPanel(host, {
       store.noteSymbol(info.name)
       save()
     },
-    onError: e => console.warn('[datafeed]', e.message || e),
+    onBarsLoaded: ({ older, count }) => {
+      if (!older) bars = count
+      else bars += count
+      if (!older && count === 0) {
+        showStatus(`No data for ${controller.getSymbol()} at ${resolutionLabel(controller.getResolution())}`)
+      } else if (bars > 0) {
+        showStatus(null)
+      }
+    },
+    onError: (e) => {
+      // Older history failing is not worth covering the chart; the first load is.
+      if (e.kind === 'history' && bars > 0) return
+      const what = e.symbol ? `${e.symbol}${e.resolution ? ` ${resolutionLabel(e.resolution)}` : ''}` : 'the chart'
+      const retry = e.retryInMs ? ` Retrying in ${Math.ceil(e.retryInMs / 1000)} s.` : ''
+      showStatus(`Could not load ${what}: ${e.message}.${retry}`, { label: 'Retry', run: () => { showStatus(null); controller.reload() } })
+    },
   })
 
   const legend = createLegend(chart, top, {
@@ -61,6 +109,7 @@ export async function createChartPanel(host, {
     },
   })
 
+  /** @type {ChartPanel} */
   const panel = {
     get chart() { return chart },
     get controller() { return controller },
@@ -109,6 +158,7 @@ export async function createChartPanel(host, {
       toolbar.destroy()
       legend.destroy()
       controller.destroy()
+      datafeed.destroy()
       chart.destroy()
       root.remove()
     },
@@ -132,9 +182,10 @@ export async function createChartPanel(host, {
   root.addEventListener('pointerdown', () => panel.focus(), true)
 
   await controller.ready.catch(() => {})
+  // Style, indicators, panes and drawings. The symbol and timeframe come from the datafeed above.
   if (chartState) {
-    const res = chart.loadChartState(chartState, { symbol: false, interval: false })
-    if (res?.rejected?.length) console.warn('[state] rejected', res.rejected)
+    const res = chart.loadChartState(chartState)
+    if (res.skipped.length) console.warn('[state] not applied', res.skipped)
   }
   toolbar.sync()
   legend.setMeta(controller.getSymbol() || symbol, resolutionLabel(controller.getResolution() || resolution), '')
