@@ -7,6 +7,23 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 2.5.13 — 2026-12-15
+- Orderbook heatmap history: `prependHeatmapColumns` no longer drops older levels outside the loaded price
+  range; the grid grows to hold them, and the columns on screen keep their place and colors.
+  `prependHeatmapColumnsAt(matrix, rows, cols, yStarts, yStep)` takes one price origin per column. Also in the
+  native SDK (`tdm_heatmap_prepend_at`, Swift / Kotlin `prependHeatmapColumnsAt`).
+- Bar replay: bar and timescale marks after the cursor are hidden and come back as the cursor reaches them;
+  compare series follow the cursor.
+- Compare series follow every new bar (a replay step or a live `appendKline`) instead of waiting for the next
+  `setCompareSeries`.
+- `createImageDrawing` takes a `pane` option (main by default, a built-in pane or an indicator pane id); a size in
+  px is measured on that pane's scale.
+- Tick heatmap: `tk_zoom_opt` (Zoom-out optimization, off by default). Zoomed out, nearby orders add up, so
+  stacked liquidity reads as larger, brighter zones instead of each pixel showing only its biggest order.
+- Tick heatmap: `tk_auto_mid_band` is no longer a settings row; Auto mid price uses the standard band.
+- Tick heatmap: cut-off defaults are now 50 % (`tk_cut_lo`) and 90 % (`tk_cut_hi`), so more resting size
+  reaches the bright end of the colour scale.
+
 ## 2.5.12 — 2026-12-14
 - Documentation: the step-by-step guides, the API reference and the example sources are in your account
   (tapedelta.io/account → Docs) for your plan; the public docs give an overview of each feature. Type
