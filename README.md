@@ -92,20 +92,20 @@ Everything about the **library** — docs, demos, pricing, release notes, accoun
 ## Performance
 
 <!-- facts:performance -->
-Measured on Apple M4 in Chrome 159 with the GPU on, version 2.5.13. Times are CPU time per operation, the median of three fresh browser sessions; the GPU draws in parallel. A 60 Hz display allows 16.7 ms per frame.
+Measured on Apple M4 in Chrome 159 with the GPU on, version 2.5.14. Times are CPU time per operation, the median of three fresh browser sessions; the GPU draws in parallel. A 60 Hz display allows 16.7 ms per frame.
 
 | Measurement | Median | p95 |
 |---|---|---|
 | Download, engine and JavaScript (gzip / brotli) | 2.6 MB / 1.9 MB | — |
-| Engine start: download from a local server and compile | 133 ms | — |
-| First load of 50,000 bars, through the first frame | 28 ms | — |
-| Frame, 100,000 bars loaded, default view | 0.2 ms | 0.6 ms |
-| Frame with volume, RSI and EMA Structure | 0.2 ms | 0.5 ms |
-| Pan frame | 0.2 ms | 0.9 ms |
-| Crosshair frame | < 0.1 ms | 0.3 ms |
+| Engine start: download from a local server and compile | 188 ms | — |
+| First load of 50,000 bars, through the first frame | 26 ms | — |
+| Frame, 100,000 bars loaded, default view | 0.3 ms | 0.8 ms |
+| Frame with volume, RSI and EMA Structure | 0.1 ms | 0.4 ms |
+| Pan frame | 0.2 ms | 0.8 ms |
+| Crosshair frame | < 0.1 ms | 0.4 ms |
 | Live candle update and frame | 0.2 ms | 0.6 ms |
 | Heatmap column (400 price rows) and frame | 0.2 ms | 0.6 ms |
-| Frame with all 100,000 bars on screen (zoomed fully out) | 41 ms | 72 ms |
+| Frame with all 100,000 bars on screen (zoomed fully out) | 41 ms | 109 ms |
 <!-- /facts:performance -->
 
 ## Browser support
@@ -114,7 +114,14 @@ Chrome and Edge 90+, Firefox 90+, Safari 15.4+, iOS Safari 15+, Android Chrome 9
 
 ## Desktop and mobile apps
 
-The package runs in desktop apps built with Electron or Tauri (Professional and Enterprise) and in mobile apps through a web view: Capacitor, Cordova or React Native WebView (Enterprise). Each platform has its own key. A native iOS and Android SDK (XCFramework and AAR, Swift and Kotlin API) is in demo on the Enterprise plan — not on sale yet. There is no desktop SDK.
+The package runs in desktop apps built with Electron or Tauri (Professional and Enterprise) and in mobile apps through a web view: Capacitor, Cordova or React Native WebView (Enterprise). Each platform has its own key.
+
+Native apps (Enterprise) use the iOS and Android SDKs: the same chart with Swift and Kotlin APIs, no web view.
+
+- **iOS:** Swift Package Manager, `https://github.com/tapedelta/kline-orderbook-chart`, product `KlineOrderbookChart`.
+- **Android:** Maven repository `https://tapedelta.io/sdk/maven`, artifact `io.tapedelta:kline-orderbook-chart`.
+
+The native version follows this package's version. A desktop SDK (C / C++) for native macOS and Windows apps is sent on request.
 
 ## Starter UI kit
 

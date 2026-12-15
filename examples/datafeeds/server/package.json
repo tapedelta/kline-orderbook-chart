@@ -1,0 +1,14 @@
+{
+  "name": "kline-orderbook-chart-datafeed-server",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Backend template for kline-orderbook-chart datafeeds: HTTP history, WebSocket and SSE realtime, in front of your market-data source.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.18.0"
+  }
+}

@@ -7,6 +7,21 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 2.5.14 — 2026-12-15
+- iOS and Android SDKs (Enterprise): the same chart in native apps, with Swift and Kotlin APIs and no web view.
+  iOS through Swift Package Manager (`https://github.com/tapedelta/kline-orderbook-chart`, product
+  `KlineOrderbookChart`, iOS 15+); Android through Maven (`https://tapedelta.io/sdk/maven`,
+  `io.tapedelta:kline-orderbook-chart`, API 26+). The native version follows the npm version. A native key lists
+  the app's bundle ID or package name.
+- Documentation: guides for the iOS SDK, the Android SDK and the native API reference (methods on native and
+  the web methods not on native yet).
+- Datafeed adapters (MIT, `examples/datafeeds` in the repository): REST + WebSocket, Server-Sent Events and
+  CSV / JSON file datafeeds, a kit for writing your own (paging, one shared socket, reconnect, reload after
+  missed bars), and a Node backend template. Ready-made adapters for public exchange APIs are in the plan docs.
+- The getting-started docs are public in full: Quick Start, Installation, Core Concepts, Glossary, React, Vue,
+  Vanilla JavaScript / Svelte / Angular, Datafeed, Datafeed Interface Reference, Datafeed Adapters, Content
+  Security Policy, Mobile Web and WebView, Server-side Rendering, Troubleshooting, Upgrading.
+
 ## 2.5.13 — 2026-12-15
 - Orderbook heatmap history: `prependHeatmapColumns` no longer drops older levels outside the loaded price
   range; the grid grows to hold them, and the columns on screen keep their place and colors.

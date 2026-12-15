@@ -1,0 +1,8 @@
+{
+  "name": "kline-orderbook-chart-datafeeds",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Datafeed adapters for kline-orderbook-chart: REST + WebSocket, Server-Sent Events, CSV / JSON files, and a backend template. Copy the files you need.",
+  "license": "MIT"
+}
