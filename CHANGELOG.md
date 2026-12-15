@@ -7,6 +7,14 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 2.5.15 — 2026-12-15
+- Classic indicators (moving averages, Bollinger Bands, MACD, Stochastic, Supertrend and the rest) now
+  draw on markets with session breaks and weekends (futures, stocks, forex). Before, they could disappear
+  from the visible part of the chart on that data.
+- Terminal UI for paid plans: a complete trading-terminal interface around the chart (toolbar, symbol
+  search, indicator and chart settings, drawing tools, multi-chart layouts, watchlist, replay, saved
+  workspace, four languages, phone layout), with full Vue 3 source. Download it from Account → Terminal UI.
+
 ## 2.5.14 — 2026-12-15
 - iOS and Android SDKs (Enterprise): the same chart in native apps, with Swift and Kotlin APIs and no web view.
   iOS through Swift Package Manager (`https://github.com/tapedelta/kline-orderbook-chart`, product

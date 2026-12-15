@@ -92,20 +92,20 @@ Everything about the **library** — docs, demos, pricing, release notes, accoun
 ## Performance
 
 <!-- facts:performance -->
-Measured on Apple M4 in Chrome 159 with the GPU on, version 2.5.14. Times are CPU time per operation, the median of three fresh browser sessions; the GPU draws in parallel. A 60 Hz display allows 16.7 ms per frame.
+Measured on Apple M4 in Chrome 159 with the GPU on, version 2.5.15. Times are CPU time per operation, the median of three fresh browser sessions; the GPU draws in parallel. A 60 Hz display allows 16.7 ms per frame.
 
 | Measurement | Median | p95 |
 |---|---|---|
 | Download, engine and JavaScript (gzip / brotli) | 2.6 MB / 1.9 MB | — |
-| Engine start: download from a local server and compile | 188 ms | — |
-| First load of 50,000 bars, through the first frame | 26 ms | — |
-| Frame, 100,000 bars loaded, default view | 0.3 ms | 0.8 ms |
-| Frame with volume, RSI and EMA Structure | 0.1 ms | 0.4 ms |
-| Pan frame | 0.2 ms | 0.8 ms |
-| Crosshair frame | < 0.1 ms | 0.4 ms |
-| Live candle update and frame | 0.2 ms | 0.6 ms |
-| Heatmap column (400 price rows) and frame | 0.2 ms | 0.6 ms |
-| Frame with all 100,000 bars on screen (zoomed fully out) | 41 ms | 109 ms |
+| Engine start: download from a local server and compile | 100 ms | — |
+| First load of 50,000 bars, through the first frame | 23 ms | — |
+| Frame, 100,000 bars loaded, default view | 0.2 ms | 0.5 ms |
+| Frame with volume, RSI and EMA Structure | 0.3 ms | 0.4 ms |
+| Pan frame | 0.3 ms | 0.8 ms |
+| Crosshair frame | 0.1 ms | 0.5 ms |
+| Live candle update and frame | 0.3 ms | 0.5 ms |
+| Heatmap column (400 price rows) and frame | 0.2 ms | 0.5 ms |
+| Frame with all 100,000 bars on screen (zoomed fully out) | 48 ms | 108 ms |
 <!-- /facts:performance -->
 
 ## Browser support
@@ -135,6 +135,26 @@ data, an indicator dialog generated from each indicator's schema, and a `destroy
 git clone https://github.com/tapedelta/kline-orderbook-chart
 cd kline-orderbook-chart/examples/starter && npm install && npm run dev
 ```
+
+## Terminal UI (paid plans)
+
+A complete trading-terminal interface around the chart, included with every paid plan (Standard,
+Professional, Enterprise) and downloaded from your account at tapedelta.io:
+
+- Toolbar with symbol search, timeframes, chart types, indicators, replay, layouts, snapshot and themes.
+- Indicator catalog and a settings dialog for every indicator; chart settings with presets.
+- Drawing rail with favourites, magnet, lock and a floating edit bar for the selected drawing.
+- 1 / 2 / 3 / 4 / 6-chart layouts, watchlist, right-click menu with price alerts, bar replay.
+- The workspace (charts, indicators, drawings, layout) is saved in the browser or on your server.
+- Dark and light, English / Vietnamese / Japanese / Chinese, phone and tablet layouts.
+- One call mounts it in any framework; the full Vue 3 source is included to change and rebuild.
+
+```javascript
+const terminal = await createTradingTerminal(el, { licenseKey, datafeed, symbol: 'ES', resolution: '5' })
+```
+
+Guide: [Terminal UI](https://tapedelta.io/docs/charting-library/terminal-ui). The free starter above is
+the minimal, MIT version.
 
 ## Versioning, support and continuity
 
