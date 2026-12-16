@@ -7,6 +7,33 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 2.5.16 — 2026-12-16
+- Orderbook · Depth Profile: the mouse wheel and a two-finger swipe now scroll the price axis, like the DOM
+  Ladder; Ctrl / ⌘ + wheel and a trackpad pinch zoom. Double-click centres on the market again.
+- `footprintSetBar` documents its optional `sideKnown`, `trades` and `additive` arguments, so a source with volume
+  per price but no buy / sell split draws in the volume looks without inventing one.
+- The "+" on the price axis of the candle chart now has a public action: `setOnQuickTrade(cb)` gives the
+  price and click position, `setQuickTradeBtnEnabled(on)` shows or hides it (same as the tick chart).
+- Snapshots: `legend: true` now draws the legend in the image even when `setLegendOptions({ visible: false })`
+  hides it on screen, so a page with its own legend still gets the symbol and indicator names in the picture.
+- Snapshots: new `overlay` option. Pass your own HTML legend and the image shows it exactly as it looks on
+  screen (same place, font, colour), instead of a separate header.
+- Terminal UI:
+  - Right panel with Watchlist, Trade, Object tree, DOM Ladder and Depth Profile tabs; drag its edge to resize.
+    DOM and Depth have full settings (rows, grouping, colours, columns), a row-size menu saved per symbol, and
+    Depth can show one column per venue with the venue name on hover.
+  - Trading: order ticket, positions and orders, buy / sell from the chart's right-click menu and the price
+    axis "+", orders and stop-loss / take-profit you drag on the chart, click-trading on the DOM. Connect your
+    broker with the `broker` option, or try it with the built-in demo account (`broker: 'demo'`).
+  - Footprint fed with trades and smaller candles (`orderflow` option) on every recent bar, a Footprint ▸ style
+    menu with a volume style, open interest (`openInterest`) and options GEX (`optionsChain`) feeds.
+  - Bar replay: pick the start bar on the chart, drag the replay bar, scrub, change speed, keyboard shortcuts.
+  - Symbol search across every venue of the datafeed, with a venue filter and venue logos in the watchlist.
+  - Snapshots look exactly like the chart on screen, legend included. Right-click opens the terminal's menus only.
+  - Crypto example on Binance (spot and futures), Bybit, OKX and Hyperliquid public data: candle history and
+    realtime, the full order book, trades, open interest, every listed symbol, and options GEX from the
+    exchanges that list options.
+
 ## 2.5.15 — 2026-12-15
 - Classic indicators (moving averages, Bollinger Bands, MACD, Stochastic, Supertrend and the rest) now
   draw on markets with session breaks and weekends (futures, stocks, forex). Before, they could disappear
