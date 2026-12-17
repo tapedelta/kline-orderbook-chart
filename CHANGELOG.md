@@ -7,6 +7,14 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 2.5.17 — 2026-12-17
+- Terminal UI for React: `<TradingTerminal>` (the whole terminal, every option a prop, live `symbol`, `resolution`,
+  `theme`, `locale`, `layout`, `panel` and `chartType`), `<KlineChart>` (one chart driven by a datafeed, indicators
+  as a prop), `<ChartProvider>`, `useTradingTerminal()` and `useTerminalEvent()`, with TypeScript types and a React +
+  Next.js example.
+- Terminal UI: command palette (Ctrl / ⌘ K) with every action, timeframe, chart type, layout, panel and indicator;
+  new API `setChartType`, `setPanel` and `open(dialog)`.
+
 ## 2.5.16 — 2026-12-16
 - Orderbook · Depth Profile: the mouse wheel and a two-finger swipe now scroll the price axis, like the DOM
   Ladder; Ctrl / ⌘ + wheel and a trackpad pinch zoom. Double-click centres on the market again.
@@ -73,6 +81,18 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Tick heatmap: `tk_auto_mid_band` is no longer a settings row; Auto mid price uses the standard band.
 - Tick heatmap: cut-off defaults are now 50 % (`tk_cut_lo`) and 90 % (`tk_cut_hi`), so more resting size
   reaches the bright end of the colour scale.
+- Tick heatmap: `tk_speed` adds 20 ms and 50 ms cells for high-speed trading.
+- Tick heatmap: the hover lens paints each cell in the heatmap's own colour for that size (empty under the
+  lower cut-off), so it reads like the heatmap under the cursor.
+- Tick heatmap: a long or deep session folds older history into coarser cells before the heatmap outgrows
+  GPU drawing, so panning stays smooth after hours of data; the newest minutes keep every change.
+- Tick heatmap: cut-off percentages land where they are set; each was about 10 % low, so far more of the
+  heatmap reached the top colour than the upper cut-off allows.
+- Tick heatmap: the depth indicator takes only the width of its longest bar (`depthBarPct`) and draws under the
+  bid/ask tracks, trade bubbles and volume bars. It draws bars only, with no backdrop or label plates, and
+  levels under the heatmap's lower cutoff get no bar. It reserves no strip: indicator lines and tags run to
+  the chart edge over it. `depthWidthPct`,
+  `depthSteepness` and `depthBackdropColor` are no longer read.
 
 ## 2.5.12 — 2026-12-14
 - Documentation: the step-by-step guides, the API reference and the example sources are in your account
