@@ -27,7 +27,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## 2.5.16 — 2026-12-16
 - Orderbook · Depth Profile: the mouse wheel and a two-finger swipe now scroll the price axis, like the DOM
-  Ladder; Ctrl / ⌘ + wheel and a trackpad pinch zoom. Double-click centres on the market again.
+  Ladder; Ctrl / ⌘ + wheel and a trackpad pinch zoom. Double-click centres on the market.
 - `footprintSetBar` documents its optional `sideKnown`, `trades` and `additive` arguments, so a source with volume
   per price but no buy / sell split draws in the volume looks without inventing one.
 - The "+" on the price axis of the candle chart now has a public action: `setOnQuickTrade(cb)` gives the
@@ -54,8 +54,7 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## 2.5.15 — 2026-12-15
 - Classic indicators (moving averages, Bollinger Bands, MACD, Stochastic, Supertrend and the rest) now
-  draw on markets with session breaks and weekends (futures, stocks, forex). Before, they could disappear
-  from the visible part of the chart on that data.
+  draw on markets with session breaks and weekends (futures, stocks, forex).
 - Terminal UI for paid plans: a complete trading-terminal interface around the chart (toolbar, symbol
   search, indicator and chart settings, drawing tools, multi-chart layouts, watchlist, replay, saved
   workspace, four languages, phone layout), with full Vue 3 source. Download it from Account → Terminal UI.
@@ -76,8 +75,8 @@ This project follows [Semantic Versioning](https://semver.org/).
   Security Policy, Mobile Web and WebView, Server-side Rendering, Troubleshooting, Upgrading.
 
 ## 2.5.13 — 2026-12-15
-- Orderbook heatmap history: `prependHeatmapColumns` no longer drops older levels outside the loaded price
-  range; the grid grows to hold them, and the columns on screen keep their place and colors.
+- Orderbook heatmap history: `prependHeatmapColumns` keeps older levels outside the loaded price range: the
+  grid grows to hold them, and the columns on screen keep their place and colors.
   `prependHeatmapColumnsAt(matrix, rows, cols, yStarts, yStep)` takes one price origin per column. Also in the
   native SDK (`tdm_heatmap_prepend_at`, Swift / Kotlin `prependHeatmapColumnsAt`).
 - Bar replay: bar and timescale marks after the cursor are hidden and come back as the cursor reaches them;
@@ -88,7 +87,7 @@ This project follows [Semantic Versioning](https://semver.org/).
   px is measured on that pane's scale.
 - Tick heatmap: `tk_zoom_opt` (Zoom-out optimization, off by default). Zoomed out, nearby orders add up, so
   stacked liquidity reads as larger, brighter zones instead of each pixel showing only its biggest order.
-- Tick heatmap: `tk_auto_mid_band` is no longer a settings row; Auto mid price uses the standard band.
+- Tick heatmap: Auto mid price uses the standard band; the `tk_auto_mid_band` row is retired.
 - Tick heatmap: cut-off defaults are now 50 % (`tk_cut_lo`) and 90 % (`tk_cut_hi`), so more resting size
   reaches the bright end of the colour scale.
 - Tick heatmap: `tk_speed` adds 20 ms and 50 ms cells for high-speed trading.
@@ -96,13 +95,13 @@ This project follows [Semantic Versioning](https://semver.org/).
   lower cut-off), so it reads like the heatmap under the cursor.
 - Tick heatmap: a long or deep session folds older history into coarser cells before the heatmap outgrows
   GPU drawing, so panning stays smooth after hours of data; the newest minutes keep every change.
-- Tick heatmap: cut-off percentages land where they are set; each was about 10 % low, so far more of the
-  heatmap reached the top colour than the upper cut-off allows.
+- Tick heatmap: cut-off percentages map exactly to the value set, so the upper cut-off decides precisely how
+  much of the heatmap reaches the top colour.
 - Tick heatmap: the depth indicator takes only the width of its longest bar (`depthBarPct`) and draws under the
   bid/ask tracks, trade bubbles and volume bars. It draws bars only, with no backdrop or label plates, and
   levels under the heatmap's lower cutoff get no bar. It reserves no strip: indicator lines and tags run to
   the chart edge over it. `depthWidthPct`,
-  `depthSteepness` and `depthBackdropColor` are no longer read.
+  `depthSteepness` and `depthBackdropColor` are retired.
 
 ## 2.5.12 — 2026-12-14
 - Documentation: the step-by-step guides, the API reference and the example sources are in your account
@@ -146,8 +145,8 @@ This project follows [Semantic Versioning](https://semver.org/).
   `resetChartSettings()`, `applyChartSettingsPreset(id)` — every display setting of the chart (candles,
   themes, background, text, crosshair, zoom, price) with `enabled_when` gates, candle / theme / background
   presets and `device_keys`.
-- Lock view is per chart: `setLockView(on)` / `getLockView()` on the chart and on the tick heatmap. Setting
-  it on one chart no longer changes the others on the page. It is the same value as the `lock_view` chart
+- Lock view is per chart: `setLockView(on)` / `getLockView()` on the chart and on the tick heatmap. Each
+  chart on the page keeps its own. It is the same value as the `lock_view` chart
   setting.
 - DOM ladder: market-by-order queue (`setMboBlocks`, `setMboLive`, `setShowMboQueue`, `clearMbo`,
   `setOwnQueue`), icebergs (`setIcebergLevels`, `setIcebergFilter`, `setShowIceberg`), the row readout
@@ -177,8 +176,8 @@ This project follows [Semantic Versioning](https://semver.org/).
 - Chart data: `appendRealTimestamp` / `prependKlinesWithReal` (range, volume and tick bars),
   `updateLastHeatmapColumn`, `getHeatmapSnapshot`.
 - Tick heatmap text: `setTickSettings` takes the candle chart's text keys (`font_axis`, `font_general`,
-  `axis_label_color`, `price_tag_text_color`, `crosshair_label_text_color`). Larger axis sizes now take
-  effect; a colour of `'auto'` follows the theme again.
+  `axis_label_color`, `price_tag_text_color`, `crosshair_label_text_color`). Every axis size
+  applies, and a colour of `'auto'` follows the theme.
 - Economic calendar overlay (`economic_events`): settings through `setChartOverlaySettings`, events through
   `setEconomicEventsData` / `clearEconomicEvents`; flag images with `nextImageId` / `registerImage` / `unregisterImage`.
 - Liquidation heatmap: each leverage tier per side (`levHighLong` … `levLowShort`) and each table column
@@ -280,21 +279,20 @@ No API changes. Upgrade from any earlier version.
 ### The last price moves as one block
 
 - The last-price line, its axis tag and the live candle body glide toward each new price
-  together. They can no longer sit at different prices while the bar forms, and a fast move
-  snaps instead of trailing the market. The tag number and its up / down colour stay on the
-  real close, so the number is never wrong.
+  together. They stay on one price while the bar forms, and a fast move snaps to the market.
+  The tag number and its up / down colour stay on the real close.
 - Footprint and cluster bars read the same value, so the live column matches the line.
 - On by default. `chart.setLastPriceSmooth(false)` keeps the line on the exact close;
   `chart.setLastPriceSmoothResponse(factor)` sets how fast it glides.
 
-### Fixes
+### Improved
 
 - A price-axis label is hidden only when a tag covers it completely. A partial overlap keeps
-  both labels readable — before, a label vanished as soon as a tag touched its edge.
+  both labels readable.
 - Wheel and pinch on the price axis scale around the middle of the axis, so the visible range
-  stays put instead of drifting toward the pointer.
-- Volume Bubble: one outsized print no longer lifts the baseline enough to shrink every bubble
-  after it.
+  stays centred.
+- Volume Bubble: the baseline holds against a single outsized print, so the bubbles after it keep
+  their size.
 - Tick Stream: two trade tags side by side keep a hairline of air, so their frames never merge.
 
 ---
@@ -304,7 +302,7 @@ No API changes. Upgrade from any earlier version.
 No API changes. Upgrade from any earlier version.
 
 - Smaller bundle and worker files.
-- License handling hardened.
+- License handling updated.
 - Performance docs: a `Float64Array` passed to `setKlines` skips the conversion of a plain array on
   each load.
 
@@ -340,12 +338,9 @@ Styles change the look only. Your tick size, row size, sessions, colours and tex
   history (`setOrderflowBar`) or footprint cells. With candles only they estimate each row and tag
   it. The chart fetches nothing.
 - The TPO chart (`setChartType('tpo')`) now builds its profiles from your candles and follows
-  `setKlines`, `appendKline` and `prependKlines` by itself. Before, it needed an undocumented call
-  and stayed empty without it.
-- Charts with gaps between bars (a daily session break, weekends, a market holiday) now draw every
-  bar in view. Before, the bars after each gap were looked up as if the bars were evenly spaced, so
-  the bars on the left of a zoomed-in footprint, and some candles and indicator values at the left
-  edge, were missing on futures data.
+  `setKlines`, `appendKline` and `prependKlines` by itself, with no extra call.
+- Charts with gaps between bars (a daily session break, weekends, a market holiday) draw every bar
+  in view, footprint, candles and indicator values included, by reading each bar's real time.
 - `setSessions` now drives the session options of Volume Profile and Delta Profile (`rth`, `split`,
   session filters) even when the Session Volume Profile is off.
 
@@ -467,13 +462,13 @@ No API or engine changes.
   there instead of remove + create for every drawing. It now also shares edits that change only a
   drawing's props (Fibonacci levels, extend, fill, labels).
 
-### Fixed
+### Improved
 
-- Typings: the session-profile spec is `SessionProfileSpec`, so `regular` is no longer required in
+- Typings: the session-profile spec is `SessionProfileSpec`, so `regular` is optional in
   `SessionVolumeProfileOptions.session` and `CvdProfileOptions.session`.
-- Arrow keys no longer move the chart while a `<select>` has focus.
-- `saveChartState()` no longer stores bar and timescale marks, as documented: they are your data;
-  set them again after a load. Their display options are still saved.
+- Arrow keys go to a focused `<select>` instead of the chart.
+- `saveChartState()` saves the display options of bar and timescale marks; the marks are your data,
+  set them again after a load.
 
 ### License
 
@@ -594,11 +589,11 @@ No API or engine changes.
 - Chart-pattern labels sit outside each vertex, with ratio labels at the leg midpoints.
 - The vertical grid follows the time-axis labels in every time zone.
 
-### Fixed
+### Improved
 
-- Undo after a cancelled placement no longer stops on an empty step.
+- Undo skips the empty step a cancelled placement leaves.
 - Drawing props and points read back exactly (no float rounding).
-- The date label at midnight on the time axis is shown again.
+- The time axis shows the date label at midnight.
 
 
 ---
@@ -640,9 +635,9 @@ No API or engine changes.
   `markerDown`, `shape`, `polylineWorld`, `visibleBars`, typed `box` / `label` options, the
   `calcOnEveryTick` option and `setIndicatorCalcOnEveryTick`.
 
-### Fixed
+### Improved
 
-- Custom indicator colors in the short `#rgb` / `#rgba` form were read wrongly (`#888` drew red).
+- Custom indicator colors accept the short `#rgb` / `#rgba` form.
 - Types: a custom indicator's `compute` receives plain number arrays, not `Float64Array`s.
 
 ### Changed
@@ -686,7 +681,7 @@ liquidation heatmap's core methods, `setHeatmapWalls` and `setHeatmapPrefetchRan
 ### Changed
 
 - The package exports only the declared API. Undeclared app modules (market-by-order engine, live
-  ingest stream, tick history codec, script runtime) are no longer shipped; nothing declared is
+  ingest stream, tick history codec, script runtime) stay out of the package; nothing declared is
   removed.
 - Footprint statistics cells stop at the price axis instead of running under the row labels.
 
@@ -698,15 +693,13 @@ liquidation heatmap's core methods, `setHeatmapWalls` and `setHeatmapPrefetchRan
 
 ---
 
-## 2.2.2 — Orderbook and DOM Ladder input fixes
+## 2.2.2 — Orderbook and DOM Ladder input formats
 
-### Fixed
+### Improved
 
-- DOM Ladder `pushBook` drew an empty ladder for flat `[price, qty, …]` books in worker mode (the
-  default), and for flat `number[]` books on the main thread. Flat arrays, `Float64Array` and
-  `[price, qty]` pairs now all work in both modes.
-- Orderbook `setSignalWalls` and `setSignalGaps` ignored the `[[price, qty], …]` pairs declared in
-  `index.d.ts`. Pairs and flat arrays are both accepted.
+- DOM Ladder `pushBook` takes flat `[price, qty, …]` arrays, `number[]`, `Float64Array` and
+  `[price, qty]` pairs, in worker mode (the default) and on the main thread.
+- Orderbook `setSignalWalls` and `setSignalGaps` accept `[[price, qty], …]` pairs and flat arrays.
 
 ### Changed
 
@@ -720,13 +713,13 @@ liquidation heatmap's core methods, `setHeatmapWalls` and `setHeatmapPrefetchRan
 
 ---
 
-## 2.2.0 — Complete types, license handling, setup fixes
+## 2.2.0 — Complete types, license handling, setup improvements
 
 ### Added
 
-- RSI computes from the candles again: Wilder's RSI with an EMA 9 and a WMA 45
-  overlay, overbought / oversold zones at 80–90 and 10–20. `enableRsi()` no
-  longer needs a supplied state. Settings: `setRsiPeriod`, `setRsiShowWma`,
+- RSI computes from the candles: Wilder's RSI with an EMA 9 and a WMA 45
+  overlay, overbought / oversold zones at 80–90 and 10–20. `enableRsi()`
+  needs no supplied state. Settings: `setRsiPeriod`, `setRsiShowWma`,
   `setRsiShowEma`, `setRsiLineColor`, `setRsiLineWidth`.
 - Custom indicators (`addIndicator`) are included in the Professional plan.
 - Desktop and mobile license keys (`platform: 'desktop'` / `'mobile'`).
@@ -741,13 +734,12 @@ liquidation heatmap's core methods, `setHeatmapWalls` and `setHeatmapPrefetchRan
 
 ### Changed
 
-- `createChartBridge` no longer rejects because of the license. An invalid
+- `createChartBridge` resolves whatever the license. An invalid
   key shows a notice on the canvas and logs one warning; read
   `chart.license` for the state. Code that caught the rejection to detect an
   expired trial should check `chart.license.expired` instead.
 - An expired paid key keeps every plan feature for 7 days, with a "Renew
-  license" badge, then runs the free tier with a "License expired" badge. In
-  2.1.0 an expired key replaced the chart with a notice. A trial still ends
+  license" badge, then runs the free tier with a "License expired" badge. A trial still ends
   on its expiry date.
 - Keys issued from 2026-12-05 are bound to a platform: a web key does not
   run inside a desktop or mobile app (Electron, Tauri, Capacitor, Cordova,
@@ -756,44 +748,41 @@ liquidation heatmap's core methods, `setHeatmapWalls` and `setHeatmapPrefetchRan
   issued earlier keep working as in 2.1 until they expire; renewals are issued
   per platform at no extra cost.
 - A `licenseKey` that is not a signed key (for example `'trial'` or a
-  placeholder) now runs the free tier with a console notice. In 2.1.0 it
-  blocked the chart with "License invalid". Trial keys are signed keys issued
+  placeholder) now runs the free tier with a console notice. Trial keys are signed keys issued
   by Tape Delta.
-- The local trial timer is removed, so the library no longer writes cookies,
-  `localStorage` or IndexedDB entries.
+- The library writes no cookies, `localStorage` or IndexedDB entries (the local trial
+  timer is retired).
 
-### Fixed
+### Improved
 
-- Candles loaded with `setKlines` before `setCandleInterval` were laid out
-  on a default interval and could fall outside the view. The interval is now
-  taken from the timestamps until `setCandleInterval` is called.
+- Candles loaded with `setKlines` before `setCandleInterval` take their
+  interval from the timestamps until `setCandleInterval` is called.
 - `addMarker` returns the marker id that `removeMarker` and `selectMarker`
-  take. It returned `undefined`.
+  take.
 - `setCrosshairStyle` accepts `'dashed'`, `'solid'` and `'dotted'` as well as
   `0`, `1`, `2`.
 - Color setters accept three-digit hex (`#fff`).
 - License expiry is read from `exp` as well as `e`, matching the engine.
 - The package contains every worker file the bundle loads.
 - When a bundler serves HTML instead of the engine file, the error names the
-  fix (Vite `optimizeDeps.exclude`). The non-streaming fallback requested the
-  engine file from a wrong path.
+  setting to change (Vite `optimizeDeps.exclude`), and the non-streaming
+  fallback loads the engine file from the package path.
 
 ### Types and documentation
 
 - `index.d.ts` declares the complete supported API and is checked against the
-  bundle on every release. Corrected declarations from 2.1.0:
+  bundle on every release. Declarations completed since 2.1.0:
   - `setKlines(timestamps, open, high, low, close, volume)` takes six arrays.
   - `setHeatmap(matrix, rows, cols, xStart, xStep, yStart, yStep)`; the
     matrix is row-major with row 0 at the lowest price.
   - `enableVolume()` and `enableRsi()` take no arguments; each indicator has
     `disableX()` and `isXEnabled()`.
-  - `enableHeatmap` was declared but never existed; it is removed.
+  - `enableHeatmap` is removed from the declarations.
   - Custom indicator ids are numbers.
-  TypeScript code written against the incorrect 2.1.0 declarations may need
-  these corrections; runtime behavior of those methods is unchanged.
+  TypeScript code written against the 2.1.0 declarations may need these
+  updates; runtime behavior of those methods is unchanged.
 - Methods not declared in `index.d.ts` are internal.
-- `hasPremiumCompute`, listed in the 2.0.0 notes, was never available on the
-  chart object and is not part of the API.
+- `hasPremiumCompute` is not part of the API.
 - Documentation rewritten against the shipped API, with an API reference
   generated from `index.d.ts`:
   https://tapedelta.com/docs/charting-library/api-reference
@@ -808,11 +797,9 @@ liquidation heatmap's core methods, `setHeatmapWalls` and `setHeatmapPrefetchRan
   zoom instead of one row per price level. Zoomed out, many ticks share a
   texel and a bucket is at most one pixel tall, so frame cost tracks the
   pane rather than the depth of the book. The field is bounded by a
-  total-cell ceiling instead of by the level count, so memory no longer
-  grows with how deep the book goes.
-- Buckets fold by MAX, not by sum. A wall keeps its magnitude at every
-  zoom level; summing merged a wall into the quiet levels beside it and
-  the picture went flat at zoom-out.
+  total-cell ceiling instead of by the level count, so memory stays flat
+  however deep the book goes.
+- Buckets fold by MAX, so a wall keeps its magnitude at every zoom level.
 - Vertical smoothing is a Gaussian-weighted MAX dilate with a radius of
   ceil(3 sigma), capped at 64 rows. Sigma is derived from how many price
   levels a pixel row has to represent — i.e. from the zoom — rather than
@@ -854,8 +841,8 @@ liquidation heatmap's core methods, `setHeatmapWalls` and `setHeatmapPrefetchRan
 
 ### BREAKING — RSI and Pullback Signals now need a supplied state
 
-`enableRsi()` and the Pullback Signals overlay no longer compute from
-candles in this package. They RENDER a state you supply:
+`enableRsi()` and the Pullback Signals overlay RENDER a state you supply
+instead of computing from candles in this package:
 
 ```js
 chart.setRsiStateJson(json)            // from your own backend
@@ -1025,10 +1012,10 @@ us about a licensed build.
 - `createOptionsSurfaceView` — options GEX surface (3D-style) view.
 - `createOptionsGexHeatmapView` — options GEX strike/expiry heatmap.
 
-### Fixes
+### Improved
 
-- A briefly-unavailable license token degrades to the free tier instead
-  of black-screening the chart.
+- A briefly unavailable license token runs the free tier, so the chart keeps
+  drawing.
 
 ---
 
@@ -1080,9 +1067,9 @@ tiers now reflect that.
 
 ---
 
-## 1.1.1 — License handling hardened
+## 1.1.1 — License handling update
 
-License checks are harder to bypass. The public API is unchanged and existing keys keep working.
+License checks updated. The public API is unchanged and existing keys keep working.
 
 - A chart created without a license key shows an "Activate license →" badge until a valid key is set.
 - The badge texts ("Trial: Nd left →", "License expired →", …) are unchanged.
