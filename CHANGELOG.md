@@ -358,8 +358,8 @@ No API or engine changes.
 
 ### License
 
-- LICENSE revision 2 of 9 December 2026: the licensor is the individual trading as Tape Delta; the
-  library website is https://tapedelta.io.
+- LICENSE revision 2 of 9 December 2026: licensor details updated; the library website is
+  https://tapedelta.io.
 
 ---
 
