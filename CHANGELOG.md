@@ -7,6 +7,22 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 2.6.0 — 2026-12-19
+- Panes collapse: `setPaneCollapsed(key, on)`, `togglePaneCollapsed(key)`, `isPaneCollapsed(key)`,
+  `getCollapsedPanes()` / `setCollapsedPanes(keys)`. A collapsed pane keeps a header strip and gives its height to
+  the other panes; `saveChartState()` keeps the collapsed set.
+- `getPaneState()`: every pane on screen with its state, its rect and the actions it allows, to draw your own pane
+  buttons. The price pane collapses too, while an expanded sub-pane can take its height.
+- Pane scales: `setPaneScale(key, { log, inverted })`, `getPaneScales()` / `setPaneScales(scales)` and
+  `paneAction(key, action)`, including `auto` to return a zoomed pane to its fit. RSI, Open Interest, Funding Rate,
+  CVD, VPIN, OB Flow, Liquidations and custom-indicator panes each have their own log and inverted scale;
+  `saveChartState()` keeps the scales.
+- Several indicators in one pane: `paneAction(key, 'merge_up' | 'merge_down')` moves a pane's indicators into its
+  neighbour (the price pane included), `'unmerge'` gives one its own pane back, `getPaneState()` lists each pane's
+  `members`, and `getPaneHosts()` / `setPaneHosts()` save and restore the merges (also in `saveChartState()`).
+- Double-click on a pane body maximizes that pane, any pane, and restores it on the next double-click; `onPaneAction`
+  reports it. `setPaneDoubleClick(false)` hands the gesture to `onChartDblClick` as before.
+
 ## 2.5.18 — 2026-12-19
 - LICENSE revision 4 of 19 December 2026: licensor details updated.
 - New built-in indicator type `candle_projection`: the last higher-timeframe candles (5m to monthly, or picked

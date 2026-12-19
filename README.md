@@ -92,20 +92,20 @@ Everything about the **library** — docs, demos, pricing, release notes, accoun
 ## Performance
 
 <!-- facts:performance -->
-Measured on Apple M4 in Chrome 159 with the GPU on, version 2.5.18. Times are CPU time per operation, the median of three fresh browser sessions; the GPU draws in parallel. A 60 Hz display allows 16.7 ms per frame.
+Measured on Apple M4 in Chrome 159 with the GPU on, version 2.6.0. Times are CPU time per operation, the median of three fresh browser sessions; the GPU draws in parallel. A 60 Hz display allows 16.7 ms per frame.
 
 | Measurement | Median | p95 |
 |---|---|---|
 | Download, engine and JavaScript (gzip / brotli) | 2.7 MB / 2.0 MB | — |
-| Engine start: download from a local server and compile | 104 ms | — |
-| First load of 50,000 bars, through the first frame | 31 ms | — |
-| Frame, 100,000 bars loaded, default view | 0.2 ms | 0.6 ms |
+| Engine start: download from a local server and compile | 75 ms | — |
+| First load of 50,000 bars, through the first frame | 22 ms | — |
+| Frame, 100,000 bars loaded, default view | 0.2 ms | 0.3 ms |
 | Frame with volume, RSI and EMA Structure | 0.1 ms | 0.2 ms |
-| Pan frame | 0.2 ms | 0.6 ms |
+| Pan frame | 0.2 ms | 0.4 ms |
 | Crosshair frame | < 0.1 ms | 0.2 ms |
-| Live candle update and frame | 0.1 ms | 0.3 ms |
-| Heatmap column (400 price rows) and frame | 0.1 ms | 0.3 ms |
-| Frame with all 100,000 bars on screen (zoomed fully out) | 37 ms | 53 ms |
+| Live candle update and frame | 0.1 ms | 0.2 ms |
+| Heatmap column (400 price rows) and frame | 0.1 ms | 0.2 ms |
+| Frame with all 100,000 bars on screen (zoomed fully out) | 34 ms | 47 ms |
 <!-- /facts:performance -->
 
 ## Browser support
