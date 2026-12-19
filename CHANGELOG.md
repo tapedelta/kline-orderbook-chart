@@ -7,6 +7,16 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 2.5.18 — 2026-12-19
+- LICENSE revision 4 of 19 December 2026: licensor details updated.
+- New built-in indicator type `candle_projection`: the last higher-timeframe candles (5m to monthly, or picked
+  from the chart timeframe) drawn after the last bar, with the forming candle's open, the prior high / low and 50%,
+  sweeps, imbalances, an optional profile per candle and a readout from `getBuiltinIndicatorReadout`.
+- New built-in indicator types `hvn_zones` (high-volume nodes of every period, carried forward until price trades
+  back into them) and `absorption_prints` (large aggressive prints met by passive liquidity, with a hold test). Both
+  read the per-price cells you already feed the profiles, ship templates, and return a readout from
+  `getBuiltinIndicatorReadout`.
+
 ## 2.5.17 — 2026-12-17
 - Terminal UI for React: `<TradingTerminal>` (the whole terminal, every option a prop, live `symbol`, `resolution`,
   `theme`, `locale`, `layout`, `panel` and `chartType`), `<KlineChart>` (one chart driven by a datafeed, indicators

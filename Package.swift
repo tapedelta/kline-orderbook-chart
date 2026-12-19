@@ -1,5 +1,5 @@
 // swift-tools-version:5.9
-// iOS SDK of kline-orderbook-chart 2.5.17 (Enterprise license). Docs: https://tapedelta.io/docs/charting-library/ios-sdk
+// iOS SDK of kline-orderbook-chart 2.5.18 (Enterprise license). Docs: https://tapedelta.io/docs/charting-library/ios-sdk
 import PackageDescription
 
 let package = Package(
@@ -11,13 +11,13 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "KlineOrderbookChart",
-            url: "https://tapedelta.io/sdk/ios/2.5.17/KlineOrderbookChart.xcframework.zip",
-            checksum: "7cf99b1bee4f01bb5754fbc713154d5ccd5b823b6a6a8873049fceb122aaebb3"
+            url: "https://tapedelta.io/sdk/ios/2.5.18/KlineOrderbookChart.xcframework.zip",
+            checksum: "93c4e587e71cd74cd3c83e783e2378549c78a7db2a97252cc6da43f0dc4a96b1"
         ),
         .binaryTarget(
             name: "KlineOrderbookChartEngine",
-            url: "https://tapedelta.io/sdk/ios/2.5.17/KlineOrderbookChartEngine.xcframework.zip",
-            checksum: "caec546c36194a0194acfc7b7ed514fccfa611d380764456cc4a5789881d4e50"
+            url: "https://tapedelta.io/sdk/ios/2.5.18/KlineOrderbookChartEngine.xcframework.zip",
+            checksum: "6105a90cf1983c7495d5c72a7671e89df7e6c02a725fb9b6566cc9929849459a"
         ),
     ]
 )
