@@ -7,6 +7,30 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 2.7.0 — 2026-12-22
+- Tick heatmap crosshair: `setCrosshairColor(hex | 'auto', alpha)`, `setCrosshairStyle(style)`,
+  `setCrosshairWidth(px)`, `setCrosshairVisible(on)` / `isCrosshairVisible()`, and the same choices as
+  `setTickSettings` keys (`crosshair_color`, `crosshair_style`, `crosshair_width`, `cursor_type`).
+- Mouse cursor over the plot, on the candle chart and the tick heatmap: `setCursorType('cross' | 'bold_cross' |
+  'dot' | 'arrow')` and `getCursorType()`; `CURSOR_TYPES` lists them.
+- Changed: the default crosshair opacity is 160 on both charts, readable over candles and heatmap colours.
+- Footprint style `of_ratio` (Order Flow Ratio): Bid × Ask with the order-flow ratio printed at each closed bar's
+  high and low, and a zone on each strong extreme that runs until price trades past it. The same readout is a
+  footprint setting on every style: `ext_ratio`, `ext_ratio_strong`, `ext_ratio_weak`, `ext_ratio_zones`,
+  `ext_ratio_up_color`, `ext_ratio_dn_color` (`setFootprintSettings`).
+- Footprint signals: Delta Flip (`sig_delta_flip`), Delta Surge (`sig_delta_surge`) and POC Outside Body
+  (`sig_poc_outside`), off by default. `sig_levels` (on by default) extends Absorption, Exhaustion, Delta Flip and
+  POC Outside Body levels until a bar closes through them, solid until price returns to the level, dashed after.
+- Changed: every Volume Profile and Delta Profile is anchored to its own bars and moves with them when the chart is
+  dragged. `delta_profile` starts on `period: 'composite'`; `period: 'visible'` follows the bars on screen.
+  `alwaysVisible` is deprecated: it is accepted and has no effect.
+- VRVP `periodCount`: one profile over the last 1–30 days, weeks, months or sessions, always on the edge of the chart.
+- VRVP market read (`showRead`, `readPos`: `'beside_top'`, `'left_bottom'`, `'beside_bottom'`): where price is against
+  value, the next level and what voids it. The hover readout has two styles (`tooltipStyle`: `'table'`, `'mini_chart'`).
+- Changed: VRVP signals use the levels of the previous completed profile and the real buy / sell split, on closed bars.
+  `absorptionMult` sets the opposing delta a hold needs; `pocDistancePct` is now a multiple of ATR and `signalCooldown`
+  the closes needed on one side before a level is tested. `showSignalLevels` keeps each level until a close through it.
+
 ## 2.6.0 — 2026-12-19
 - Panes collapse: `setPaneCollapsed(key, on)`, `togglePaneCollapsed(key)`, `isPaneCollapsed(key)`,
   `getCollapsedPanes()` / `setCollapsedPanes(keys)`. A collapsed pane keeps a header strip and gives its height to
