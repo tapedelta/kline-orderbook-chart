@@ -7,6 +7,24 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 2.8.0 — 2026-12-24
+- Improved: Fib Retracement, Fib Extension, Anchored VWAP, long / short position, chart pattern and Fixed Range Volume
+  Profile drawings each keep the tool settings they were drawn with. `exportDrawingsJson` and `saveChartState` carry
+  them, so a restored chart paints as it was saved. `setDrawingToolSettings(type, patch)` applies to every drawing of
+  the group, as before.
+- Keyboard scope `'active'` (`keyboard: { scope: 'active' }`, `setKeyboardOptions`): with several charts on one page,
+  keys and a pasted image or text go to the chart the user last pressed on.
+- Terminal UI: options views for Vue (`src/parts/`), React and any page, each with its menus and a read of the
+  market (now, the level price is likely drawn to or pushed through, how it is changing):
+  - Surface (`createOptionsSurface`, `<OptionsSurface>`): strike × expiry, GEX, vanna, charm, OI, premium, IV, skew, delta.
+  - GEX heatmap (`createOptionsGexHeatmap`, `<OptionsGexHeatmap>`): strike × time, one column per load, `history`
+    for earlier snapshots, net GEX or OI, call and put walls.
+  - Gamma curve (`createOptionsGammaCurve`, `<OptionsGammaCurve>`): net dealer gamma across spot and the gamma flip.
+  - Skew (`createOptionsSkew`, `<OptionsSkew>`): front ATM IV, 25Δ risk reversal and butterfly, term structure.
+  `optionsSurfaceGrid`, `skewTable`, `createGexHistory` and `gammaCurveData` turn an options chain into each view's
+  data. The example chain loader reads one more venue, takes a per-venue config (base URL, headers, API
+  credentials) and shares one load between views.
+
 ## 2.7.0 — 2026-12-22
 - Tick heatmap crosshair: `setCrosshairColor(hex | 'auto', alpha)`, `setCrosshairStyle(style)`,
   `setCrosshairWidth(px)`, `setCrosshairVisible(on)` / `isCrosshairVisible()`, and the same choices as
