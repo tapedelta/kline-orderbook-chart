@@ -1,7 +1,7 @@
 KLINE-ORDERBOOK-CHART — COMMERCIAL SOFTWARE LICENSE
 
 Copyright (c) 2025-2026 Tape Delta. All rights reserved.
-License version of 19 December 2026, revision 4.
+License version of 25 December 2026, revision 5.
 
 This license governs the use of the kline-orderbook-chart software, including
 its JavaScript files, engine binaries, type declarations and documentation
@@ -41,7 +41,12 @@ its JavaScript files, engine binaries, type declarations and documentation
       Application, including in the Application's web bundle;
    d. use the Software in commercial and paid Applications, including
       Applications that provide analytics, screeners, signals or alerts of
-      their own.
+      their own;
+   e. under an Enterprise License Key on an annual or perpetual term, let end
+      users of an Application write, save and run scripts in the Software's
+      scripting language inside that Application. Scripts written by end users
+      belong to those end users or to Licensee; they are not part of the
+      Software.
 
    Each License Key covers one Application. Each further Application needs
    its own License Key. A License Key places no limit on the number of end

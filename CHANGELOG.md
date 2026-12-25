@@ -7,6 +7,33 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 2.9.0 — 2026-12-25
+### Added
+- DeltaDSL scripting, on Enterprise annual and perpetual licenses and in the trial: indicators written in a
+  scripting language, added to the chart through the API or written by your users. Scripts draw lines, bands,
+  markers, labels, boxes, tables and their own panes, and raise alerts in your application.
+  - `compileScript(source)` checks a script and returns its errors with line and column, or its name, pane and inputs.
+  - `addScript(source, { params })`, `updateScriptSource(id, source)`, `updateScriptParams(id, params)`,
+    `setScriptVisible(id, visible)`, `removeScript(id)` and `getScripts()`. Up to 20 scripts per chart; a refusal
+    is a result code (`PLAN`, `LIMIT`, `SYNTAX`, `RUNTIME`), never an exception.
+  - `onScriptAlert`, `onScriptError` and `onScriptLog` deliver alerts, errors and log lines to your code.
+  - `setScriptDataSource({ takerBuyVolume, openInterest, fundingRate })` gives scripts order-flow and futures
+    series; a series you do not provide reads as `na`.
+  - `saveChartState()` / `loadChartState()` carry the scripts with their settings.
+  - Scripts run sandboxed: no network, no access to the page, limits on loops, memory and run time (1 second per run).
+- Terminal UI: a script editor for your users. `createScriptEditor(el, { chart, source, theme, locale })` on any
+  page, `src/script-editor/ScriptEditor.vue` for Vue and `<ScriptEditor>` from `kline-terminal-ui/react`. Highlighting,
+  completion, errors underlined as you type, a log panel, a settings table that applies at once, one Add / Update
+  button (Mod-Enter, Mod-S), light and dark themes, touch screens, English, Vietnamese, Japanese and Chinese. The
+  editor loads the first time it is created.
+
+### Changed
+- Indicator hover readouts and on-chart reads start switched off. Each indicator's tooltip and read settings
+  (`showTooltip`, `showRead`) turn them on.
+- Delta Profile draws one delta bar per volume row, aligned with its volume bar. `deltaLayout` is deprecated: it is
+  still accepted, has no effect, and is removed in the next major version.
+- A Volume Profile or Delta Profile of the visible or whole loaded range sits at the chart's edge, beside the candles.
+
 ## 2.8.0 — 2026-12-24
 - Improved: Fib Retracement, Fib Extension, Anchored VWAP, long / short position, chart pattern and Fixed Range Volume
   Profile drawings each keep the tool settings they were drawn with. `exportDrawingsJson` and `saveChartState` carry
