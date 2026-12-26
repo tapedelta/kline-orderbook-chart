@@ -7,6 +7,41 @@ This project follows [Semantic Versioning](https://semver.org/).
 
 ## Unreleased
 
+## 2.9.1 — 2026-12-26
+### Added
+- DOM ladder tape strip: drag sideways to move back in time, wheel to stretch or squeeze the time span, click a
+  trade bubble for its price, age, buy / sell split and delta, drag the strip's inner edge to resize it
+  (`onTapeWidth(cb)` reports the width to save), double-click to return to live. `setTape({ bubble3d })` turns
+  the glossy trade bubbles on or off (on by default); `width` accepts 40–360 px.
+- Drawing props: the price range box takes `barsAlign`, `pricesAlign`, `textAlign`, `textVAlign` and its centre line
+  `midLineColor`, `midLineWidth`, `midLineStyle`; the text note takes `textBorderWidth`.
+- Session dividers in the chart settings (`sessions` group of `getChartSettingsSchema`): a line at each Asia,
+  London and New York open, each in its own colour, with line style, width and labels. Off until you turn it on.
+- Fixed Range Volume Profile (`frvp`) is the Volume Profile of the bars between its two points: the same per-price
+  data (`pushTrades`, `setOrderflowBar`), rows on the instrument's tick grid, the same profile types, colour modes and
+  styles, POC and value area with developing lines and extension until touched, VWAP with bands, peaks and valleys,
+  labels, row values, a summary and the hover readout. Bars without per-price data are estimated and marked EST.
+- Fixed Range TPO (`frtpo`): the letter or block grid of a range, alone, beside a profile or under it, with single
+  prints, poor high / low, tails and the stats block.
+- Per-drawing tool settings: `getDrawingToolSettingsOf(id)`, `setDrawingToolSettingsOf(id, patch)`,
+  `resetDrawingToolSettingsOf(id)`, and `getDrawingSettingsLayout(type)` for the tabs, sections and rows of a
+  tool's settings dialog.
+
+### Improved
+- DOM ladder tape: the resting-size field and the trade bubbles step whole pixels together, so the strip scrolls
+  rigidly at every zoom. Prints at one price gather into one bubble per time slot, sized by volume, with readable
+  sizes inside.
+- Trade bubbles in 3D mode on the tick heatmap and the DOM tape are lit from the upper left with a soft rim.
+- Volume profiles in the Combined style outline each run of rows and hug centred bars, across price gaps.
+- A script's table anchored at the top of the price pane starts below the OHLC legend row.
+
+### Changed
+- `frvp` tool settings follow the Volume Profile indicator's names (`profileType`, `rowMode`, `vaPct`, `pocExtend`,
+  `envOn`, …; see `getDrawingToolSettingsSchema('frvp')`). The earlier names still work: `valueAreaPct`,
+  `showValueArea`, `width`, `placement`, `extendRight` and the colour keys map to the new ones. The TPO, single-print,
+  imbalance and structure keys (`mode`, `tpoStyle`, `showImbalance`, …) are accepted with no effect on `frvp` and are
+  removed in the next major; the same settings are on `frtpo`.
+
 ## 2.9.0 — 2026-12-25
 ### Added
 - DeltaDSL scripting, on Enterprise annual and perpetual licenses and in the trial: indicators written in a
